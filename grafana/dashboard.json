@@ -1,13 +1,21 @@
 {
-  "title": "Local LLM vs Claude Pro — RTX 3080 12 GB + Ryzen 7 9700X",
+  "title": "Local LLM vs Claude Pro \u2014 RTX 3080 12 GB + Ryzen 7 9700X",
   "uid": "local-llm-claude-pro",
-  "tags": ["local-llm", "claude", "cost", "strata"],
+  "tags": [
+    "local-llm",
+    "claude",
+    "cost",
+    "strata"
+  ],
   "timezone": "browser",
   "editable": true,
   "graphTooltip": 0,
   "refresh": "",
   "schemaVersion": 39,
-  "time": { "from": "now-30d", "to": "now" },
+  "time": {
+    "from": "now-30d",
+    "to": "now"
+  },
   "templating": {
     "list": [
       {
@@ -29,33 +37,62 @@
       "type": "stat",
       "title": "Decode (tok/s)",
       "id": 1,
-      "gridPos": { "h": 4, "w": 4, "x": 0, "y": 0 },
-      "datasource": { "type": "yesoreyeram-infinity-datasource", "uid": "${DS_INFINITY}" },
+      "gridPos": {
+        "h": 3,
+        "w": 4,
+        "x": 0,
+        "y": 0
+      },
+      "datasource": {
+        "type": "yesoreyeram-infinity-datasource",
+        "uid": "${DS_INFINITY}"
+      },
       "targets": [
         {
           "type": "json",
           "refId": "A",
           "source": "url",
           "url": "https://raw.githubusercontent.com/CaptMikeDK/local-llm-strata-opencode/main/grafana/data.json",
-          "url_options": { "method": "GET" },
+          "url_options": {
+            "method": "GET"
+          },
           "root_selector": "$.stats[0]",
-          "json_options": { "root_is_not_array": true },
+          "json_options": {
+            "root_is_not_array": true
+          },
           "parser": "simple",
           "format": "table",
           "columns": [
-            { "selector": "value", "text": "Decode", "type": "number" }
+            {
+              "selector": "value",
+              "text": "Decode",
+              "type": "number"
+            }
           ]
         }
       ],
       "options": {
-        "reduceOptions": { "calcs": ["lastNotNull"], "fields": "", "values": false },
-        "orientation": "auto", "textMode": "auto", "colorMode": "value",
-        "graphMode": "none", "justifyMode": "auto"
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "orientation": "auto",
+        "textMode": "auto",
+        "colorMode": "value",
+        "graphMode": "none",
+        "justifyMode": "auto"
       },
       "fieldConfig": {
         "defaults": {
-          "unit": "short", "decimals": 1,
-          "color": { "mode": "fixed", "fixedColor": "green" }
+          "unit": "short",
+          "decimals": 1,
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "green"
+          }
         },
         "overrides": []
       }
@@ -64,33 +101,62 @@
       "type": "stat",
       "title": "Prefill (tok/s)",
       "id": 2,
-      "gridPos": { "h": 4, "w": 4, "x": 4, "y": 0 },
-      "datasource": { "type": "yesoreyeram-infinity-datasource", "uid": "${DS_INFINITY}" },
+      "gridPos": {
+        "h": 3,
+        "w": 4,
+        "x": 4,
+        "y": 0
+      },
+      "datasource": {
+        "type": "yesoreyeram-infinity-datasource",
+        "uid": "${DS_INFINITY}"
+      },
       "targets": [
         {
           "type": "json",
           "refId": "A",
           "source": "url",
           "url": "https://raw.githubusercontent.com/CaptMikeDK/local-llm-strata-opencode/main/grafana/data.json",
-          "url_options": { "method": "GET" },
+          "url_options": {
+            "method": "GET"
+          },
           "root_selector": "$.stats[1]",
-          "json_options": { "root_is_not_array": true },
+          "json_options": {
+            "root_is_not_array": true
+          },
           "parser": "simple",
           "format": "table",
           "columns": [
-            { "selector": "value", "text": "Prefill", "type": "number" }
+            {
+              "selector": "value",
+              "text": "Prefill",
+              "type": "number"
+            }
           ]
         }
       ],
       "options": {
-        "reduceOptions": { "calcs": ["lastNotNull"], "fields": "", "values": false },
-        "orientation": "auto", "textMode": "auto", "colorMode": "value",
-        "graphMode": "none", "justifyMode": "auto"
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "orientation": "auto",
+        "textMode": "auto",
+        "colorMode": "value",
+        "graphMode": "none",
+        "justifyMode": "auto"
       },
       "fieldConfig": {
         "defaults": {
-          "unit": "short", "decimals": 0,
-          "color": { "mode": "fixed", "fixedColor": "blue" }
+          "unit": "short",
+          "decimals": 0,
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "blue"
+          }
         },
         "overrides": []
       }
@@ -99,33 +165,62 @@
       "type": "stat",
       "title": "TTFT (short prompt)",
       "id": 3,
-      "gridPos": { "h": 4, "w": 4, "x": 8, "y": 0 },
-      "datasource": { "type": "yesoreyeram-infinity-datasource", "uid": "${DS_INFINITY}" },
+      "gridPos": {
+        "h": 3,
+        "w": 4,
+        "x": 8,
+        "y": 0
+      },
+      "datasource": {
+        "type": "yesoreyeram-infinity-datasource",
+        "uid": "${DS_INFINITY}"
+      },
       "targets": [
         {
           "type": "json",
           "refId": "A",
           "source": "url",
           "url": "https://raw.githubusercontent.com/CaptMikeDK/local-llm-strata-opencode/main/grafana/data.json",
-          "url_options": { "method": "GET" },
+          "url_options": {
+            "method": "GET"
+          },
           "root_selector": "$.stats[2]",
-          "json_options": { "root_is_not_array": true },
+          "json_options": {
+            "root_is_not_array": true
+          },
           "parser": "simple",
           "format": "table",
           "columns": [
-            { "selector": "value", "text": "TTFT", "type": "number" }
+            {
+              "selector": "value",
+              "text": "TTFT",
+              "type": "number"
+            }
           ]
         }
       ],
       "options": {
-        "reduceOptions": { "calcs": ["lastNotNull"], "fields": "", "values": false },
-        "orientation": "auto", "textMode": "auto", "colorMode": "value",
-        "graphMode": "none", "justifyMode": "auto"
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "orientation": "auto",
+        "textMode": "auto",
+        "colorMode": "value",
+        "graphMode": "none",
+        "justifyMode": "auto"
       },
       "fieldConfig": {
         "defaults": {
-          "unit": "s", "decimals": 2,
-          "color": { "mode": "fixed", "fixedColor": "blue" }
+          "unit": "s",
+          "decimals": 2,
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "blue"
+          }
         },
         "overrides": []
       }
@@ -134,33 +229,62 @@
       "type": "stat",
       "title": "Wall power",
       "id": 4,
-      "gridPos": { "h": 4, "w": 4, "x": 12, "y": 0 },
-      "datasource": { "type": "yesoreyeram-infinity-datasource", "uid": "${DS_INFINITY}" },
+      "gridPos": {
+        "h": 3,
+        "w": 4,
+        "x": 12,
+        "y": 0
+      },
+      "datasource": {
+        "type": "yesoreyeram-infinity-datasource",
+        "uid": "${DS_INFINITY}"
+      },
       "targets": [
         {
           "type": "json",
           "refId": "A",
           "source": "url",
           "url": "https://raw.githubusercontent.com/CaptMikeDK/local-llm-strata-opencode/main/grafana/data.json",
-          "url_options": { "method": "GET" },
+          "url_options": {
+            "method": "GET"
+          },
           "root_selector": "$.stats[3]",
-          "json_options": { "root_is_not_array": true },
+          "json_options": {
+            "root_is_not_array": true
+          },
           "parser": "simple",
           "format": "table",
           "columns": [
-            { "selector": "value", "text": "Wall power", "type": "number" }
+            {
+              "selector": "value",
+              "text": "Wall power",
+              "type": "number"
+            }
           ]
         }
       ],
       "options": {
-        "reduceOptions": { "calcs": ["lastNotNull"], "fields": "", "values": false },
-        "orientation": "auto", "textMode": "auto", "colorMode": "value",
-        "graphMode": "none", "justifyMode": "auto"
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "orientation": "auto",
+        "textMode": "auto",
+        "colorMode": "value",
+        "graphMode": "none",
+        "justifyMode": "auto"
       },
       "fieldConfig": {
         "defaults": {
-          "unit": "watt", "decimals": 0,
-          "color": { "mode": "fixed", "fixedColor": "orange" }
+          "unit": "watt",
+          "decimals": 0,
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "orange"
+          }
         },
         "overrides": []
       }
@@ -169,33 +293,62 @@
       "type": "stat",
       "title": "kWh / 1M tokens",
       "id": 5,
-      "gridPos": { "h": 4, "w": 4, "x": 16, "y": 0 },
-      "datasource": { "type": "yesoreyeram-infinity-datasource", "uid": "${DS_INFINITY}" },
+      "gridPos": {
+        "h": 3,
+        "w": 4,
+        "x": 16,
+        "y": 0
+      },
+      "datasource": {
+        "type": "yesoreyeram-infinity-datasource",
+        "uid": "${DS_INFINITY}"
+      },
       "targets": [
         {
           "type": "json",
           "refId": "A",
           "source": "url",
           "url": "https://raw.githubusercontent.com/CaptMikeDK/local-llm-strata-opencode/main/grafana/data.json",
-          "url_options": { "method": "GET" },
+          "url_options": {
+            "method": "GET"
+          },
           "root_selector": "$.stats[4]",
-          "json_options": { "root_is_not_array": true },
+          "json_options": {
+            "root_is_not_array": true
+          },
           "parser": "simple",
           "format": "table",
           "columns": [
-            { "selector": "value", "text": "kWh/MTok", "type": "number" }
+            {
+              "selector": "value",
+              "text": "kWh/MTok",
+              "type": "number"
+            }
           ]
         }
       ],
       "options": {
-        "reduceOptions": { "calcs": ["lastNotNull"], "fields": "", "values": false },
-        "orientation": "auto", "textMode": "auto", "colorMode": "value",
-        "graphMode": "none", "justifyMode": "auto"
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "orientation": "auto",
+        "textMode": "auto",
+        "colorMode": "value",
+        "graphMode": "none",
+        "justifyMode": "auto"
       },
       "fieldConfig": {
         "defaults": {
-          "unit": "kwatth", "decimals": 2,
-          "color": { "mode": "fixed", "fixedColor": "orange" }
+          "unit": "kwatth",
+          "decimals": 2,
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "orange"
+          }
         },
         "overrides": []
       }
@@ -204,67 +357,124 @@
       "type": "stat",
       "title": "Tokens / day (24h full tilt)",
       "id": 6,
-      "gridPos": { "h": 4, "w": 4, "x": 20, "y": 0 },
-      "datasource": { "type": "yesoreyeram-infinity-datasource", "uid": "${DS_INFINITY}" },
+      "gridPos": {
+        "h": 3,
+        "w": 4,
+        "x": 20,
+        "y": 0
+      },
+      "datasource": {
+        "type": "yesoreyeram-infinity-datasource",
+        "uid": "${DS_INFINITY}"
+      },
       "targets": [
         {
           "type": "json",
           "refId": "A",
           "source": "url",
           "url": "https://raw.githubusercontent.com/CaptMikeDK/local-llm-strata-opencode/main/grafana/data.json",
-          "url_options": { "method": "GET" },
+          "url_options": {
+            "method": "GET"
+          },
           "root_selector": "$.stats[5]",
-          "json_options": { "root_is_not_array": true },
+          "json_options": {
+            "root_is_not_array": true
+          },
           "parser": "simple",
           "format": "table",
           "columns": [
-            { "selector": "value", "text": "Tokens/day", "type": "number" }
+            {
+              "selector": "value",
+              "text": "Tokens/day",
+              "type": "number"
+            }
           ]
         }
       ],
       "options": {
-        "reduceOptions": { "calcs": ["lastNotNull"], "fields": "", "values": false },
-        "orientation": "auto", "textMode": "auto", "colorMode": "value",
-        "graphMode": "none", "justifyMode": "auto"
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "orientation": "auto",
+        "textMode": "auto",
+        "colorMode": "value",
+        "graphMode": "none",
+        "justifyMode": "auto"
       },
       "fieldConfig": {
         "defaults": {
-          "unit": "short", "decimals": 1,
-          "color": { "mode": "fixed", "fixedColor": "green" }
+          "unit": "short",
+          "decimals": 1,
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "green"
+          }
         },
         "overrides": []
       }
     },
     {
       "type": "table",
-      "title": "Speed — what we're on",
+      "title": "Speed \u2014 what we're on",
       "id": 7,
-      "gridPos": { "h": 8, "w": 12, "x": 0, "y": 4 },
-      "datasource": { "type": "yesoreyeram-infinity-datasource", "uid": "${DS_INFINITY}" },
+      "gridPos": {
+        "h": 7,
+        "w": 8,
+        "x": 0,
+        "y": 3
+      },
+      "datasource": {
+        "type": "yesoreyeram-infinity-datasource",
+        "uid": "${DS_INFINITY}"
+      },
       "targets": [
         {
           "type": "json",
           "refId": "A",
           "source": "url",
           "url": "https://raw.githubusercontent.com/CaptMikeDK/local-llm-strata-opencode/main/grafana/data.json",
-          "url_options": { "method": "GET" },
+          "url_options": {
+            "method": "GET"
+          },
           "root_selector": "$.speed",
           "parser": "simple",
           "format": "table",
           "columns": [
-            { "selector": "metric", "text": "Metric", "type": "string" },
-            { "selector": "value", "text": "Value", "type": "number" },
-            { "selector": "unit", "text": "Unit", "type": "string" }
+            {
+              "selector": "metric",
+              "text": "Metric",
+              "type": "string"
+            },
+            {
+              "selector": "value",
+              "text": "Value",
+              "type": "number"
+            },
+            {
+              "selector": "unit",
+              "text": "Unit",
+              "type": "string"
+            }
           ]
         }
       ],
       "options": {
         "cellHeight": "sm",
-        "footer": { "show": false },
+        "footer": {
+          "show": false
+        },
         "showHeader": true
       },
       "fieldConfig": {
-        "defaults": { "custom": { "align": "auto" } },
+        "defaults": {
+          "custom": {
+            "align": "auto"
+          }
+        },
         "overrides": []
       }
     },
@@ -272,32 +482,65 @@
       "type": "piechart",
       "title": "Power breakdown (under load)",
       "id": 8,
-      "gridPos": { "h": 8, "w": 12, "x": 12, "y": 4 },
-      "datasource": { "type": "yesoreyeram-infinity-datasource", "uid": "${DS_INFINITY}" },
+      "gridPos": {
+        "h": 7,
+        "w": 8,
+        "x": 8,
+        "y": 3
+      },
+      "datasource": {
+        "type": "yesoreyeram-infinity-datasource",
+        "uid": "${DS_INFINITY}"
+      },
       "targets": [
         {
           "type": "json",
           "refId": "A",
           "source": "url",
           "url": "https://raw.githubusercontent.com/CaptMikeDK/local-llm-strata-opencode/main/grafana/data.json",
-          "url_options": { "method": "GET" },
+          "url_options": {
+            "method": "GET"
+          },
           "root_selector": "$.power",
           "parser": "simple",
           "format": "table",
           "columns": [
-            { "selector": "component", "text": "Component", "type": "string" },
-            { "selector": "watts", "text": "Watts", "type": "number" }
+            {
+              "selector": "component",
+              "text": "Component",
+              "type": "string"
+            },
+            {
+              "selector": "watts",
+              "text": "Watts",
+              "type": "number"
+            }
           ]
         }
       ],
       "options": {
-        "legend": { "displayMode": "list", "placement": "right", "showLegend": true },
+        "legend": {
+          "displayMode": "list",
+          "placement": "right",
+          "showLegend": true
+        },
         "pieType": "pie",
-        "reduceOptions": { "calcs": ["lastNotNull"], "fields": "", "values": false },
-        "tooltip": { "mode": "single", "sort": "none" }
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "tooltip": {
+          "mode": "single",
+          "sort": "none"
+        }
       },
       "fieldConfig": {
-        "defaults": { "unit": "watt" },
+        "defaults": {
+          "unit": "watt"
+        },
         "overrides": []
       }
     },
@@ -305,27 +548,52 @@
       "type": "barchart",
       "title": "Cost per 1M output tokens ($)",
       "id": 9,
-      "gridPos": { "h": 8, "w": 12, "x": 0, "y": 12 },
-      "datasource": { "type": "yesoreyeram-infinity-datasource", "uid": "${DS_INFINITY}" },
+      "gridPos": {
+        "h": 7,
+        "w": 8,
+        "x": 16,
+        "y": 3
+      },
+      "datasource": {
+        "type": "yesoreyeram-infinity-datasource",
+        "uid": "${DS_INFINITY}"
+      },
       "targets": [
         {
           "type": "json",
           "refId": "A",
           "source": "url",
           "url": "https://raw.githubusercontent.com/CaptMikeDK/local-llm-strata-opencode/main/grafana/data.json",
-          "url_options": { "method": "GET" },
+          "url_options": {
+            "method": "GET"
+          },
           "root_selector": "$.cost_per_mtok",
           "parser": "simple",
           "format": "table",
           "columns": [
-            { "selector": "option", "text": "Option", "type": "string" },
-            { "selector": "usd", "text": "USD", "type": "number" }
+            {
+              "selector": "option",
+              "text": "Option",
+              "type": "string"
+            },
+            {
+              "selector": "usd",
+              "text": "USD",
+              "type": "number"
+            }
           ]
         }
       ],
       "options": {
-        "legend": { "displayMode": "list", "placement": "bottom", "showLegend": false },
-        "tooltip": { "mode": "single", "sort": "none" },
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom",
+          "showLegend": false
+        },
+        "tooltip": {
+          "mode": "single",
+          "sort": "none"
+        },
         "showValue": "auto",
         "xTickLabelRotation": 0
       },
@@ -340,9 +608,15 @@
         },
         "overrides": [
           {
-            "matcher": { "id": "byName", "options": "Option" },
+            "matcher": {
+              "id": "byName",
+              "options": "Option"
+            },
             "properties": [
-              { "id": "custom.width", "value": 120 }
+              {
+                "id": "custom.width",
+                "value": 120
+              }
             ]
           }
         ]
@@ -351,34 +625,79 @@
     {
       "type": "barchart",
       "title": "Monthly cost vs Claude subscriptions (Pro / Max / Ultra)",
-      "description": "Local power cost by region (Norway NO1 / UK / US) at 1, 4 and 8 GPU-hours per day, next to the flat Claude subscription prices. Break-even: local power only matches Pro at ~4–8 h/day, Max at ~21 h/day (UK only), Ultra never. See COST-COMPARE.md.",
+      "description": "Local power cost by region (Norway NO1 / UK / US) at 1, 4 and 8 GPU-hours per day, next to the flat Claude subscription prices. Break-even: local power only matches Pro at ~4\u20138 h/day, Max at ~21 h/day (UK only), Ultra never. See COST-COMPARE.md.",
       "id": 10,
-      "gridPos": { "h": 8, "w": 12, "x": 12, "y": 12 },
-      "datasource": { "type": "yesoreyeram-infinity-datasource", "uid": "${DS_INFINITY}" },
+      "gridPos": {
+        "h": 6,
+        "w": 8,
+        "x": 0,
+        "y": 10
+      },
+      "datasource": {
+        "type": "yesoreyeram-infinity-datasource",
+        "uid": "${DS_INFINITY}"
+      },
       "targets": [
         {
           "type": "json",
           "refId": "A",
           "source": "url",
           "url": "https://raw.githubusercontent.com/CaptMikeDK/local-llm-strata-opencode/main/grafana/data.json",
-          "url_options": { "method": "GET" },
+          "url_options": {
+            "method": "GET"
+          },
           "root_selector": "$.monthly",
           "parser": "simple",
           "format": "table",
           "columns": [
-            { "selector": "usage", "text": "Usage", "type": "string" },
-            { "selector": "Norway", "text": "Norway NO1", "type": "number" },
-            { "selector": "UK", "text": "UK avg", "type": "number" },
-            { "selector": "US", "text": "US avg", "type": "number" },
-            { "selector": "ClaudePro", "text": "Claude Pro ($20)", "type": "number" },
-            { "selector": "ClaudeMax", "text": "Claude Max ($100)", "type": "number" },
-            { "selector": "ClaudeUltra", "text": "Claude Ultra ($200)", "type": "number" }
+            {
+              "selector": "usage",
+              "text": "Usage",
+              "type": "string"
+            },
+            {
+              "selector": "Norway",
+              "text": "Norway NO1",
+              "type": "number"
+            },
+            {
+              "selector": "UK",
+              "text": "UK avg",
+              "type": "number"
+            },
+            {
+              "selector": "US",
+              "text": "US avg",
+              "type": "number"
+            },
+            {
+              "selector": "ClaudePro",
+              "text": "Claude Pro ($20)",
+              "type": "number"
+            },
+            {
+              "selector": "ClaudeMax",
+              "text": "Claude Max ($100)",
+              "type": "number"
+            },
+            {
+              "selector": "ClaudeUltra",
+              "text": "Claude Ultra ($200)",
+              "type": "number"
+            }
           ]
         }
       ],
       "options": {
-        "legend": { "displayMode": "list", "placement": "bottom", "showLegend": true },
-        "tooltip": { "mode": "multi", "sort": "none" },
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom",
+          "showLegend": true
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "none"
+        },
         "showValue": "auto"
       },
       "fieldConfig": {
@@ -392,21 +711,48 @@
         },
         "overrides": [
           {
-            "matcher": { "id": "byName", "options": "Claude Pro ($20)" },
+            "matcher": {
+              "id": "byName",
+              "options": "Claude Pro ($20)"
+            },
             "properties": [
-              { "id": "color", "value": { "mode": "fixed", "fixedColor": "red" } }
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "red"
+                }
+              }
             ]
           },
           {
-            "matcher": { "id": "byName", "options": "Claude Max ($100)" },
+            "matcher": {
+              "id": "byName",
+              "options": "Claude Max ($100)"
+            },
             "properties": [
-              { "id": "color", "value": { "mode": "fixed", "fixedColor": "#f78166" } }
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#f78166"
+                }
+              }
             ]
           },
           {
-            "matcher": { "id": "byName", "options": "Claude Ultra ($200)" },
+            "matcher": {
+              "id": "byName",
+              "options": "Claude Ultra ($200)"
+            },
             "properties": [
-              { "id": "color", "value": { "mode": "fixed", "fixedColor": "#c4162a" } }
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#c4162a"
+                }
+              }
             ]
           }
         ]
@@ -416,62 +762,119 @@
       "type": "table",
       "title": "Break-even & limits",
       "id": 11,
-      "gridPos": { "h": 7, "w": 24, "x": 0, "y": 20 },
-      "datasource": { "type": "yesoreyeram-infinity-datasource", "uid": "${DS_INFINITY}" },
+      "gridPos": {
+        "h": 6,
+        "w": 8,
+        "x": 16,
+        "y": 16
+      },
+      "datasource": {
+        "type": "yesoreyeram-infinity-datasource",
+        "uid": "${DS_INFINITY}"
+      },
       "targets": [
         {
           "type": "json",
           "refId": "A",
           "source": "url",
           "url": "https://raw.githubusercontent.com/CaptMikeDK/local-llm-strata-opencode/main/grafana/data.json",
-          "url_options": { "method": "GET" },
+          "url_options": {
+            "method": "GET"
+          },
           "root_selector": "$.breakeven",
           "parser": "simple",
           "format": "table",
           "columns": [
-            { "selector": "item", "text": "Item", "type": "string" },
-            { "selector": "value", "text": "Value", "type": "string" }
+            {
+              "selector": "item",
+              "text": "Item",
+              "type": "string"
+            },
+            {
+              "selector": "value",
+              "text": "Value",
+              "type": "string"
+            }
           ]
         }
       ],
       "options": {
         "cellHeight": "sm",
-        "footer": { "show": false },
+        "footer": {
+          "show": false
+        },
         "showHeader": true
       },
       "fieldConfig": {
-        "defaults": { "custom": { "align": "auto" } },
+        "defaults": {
+          "custom": {
+            "align": "auto"
+          }
+        },
         "overrides": []
       }
     },
     {
       "type": "barchart",
-      "title": "Hybrid workflow — Claude subscription first, local LLM for overflow",
-      "description": "Monthly cost by output-token usage: use the Claude Max subscription's allowance first (community estimate ~10M tokens/mo — Anthropic publishes no cap), then run the overflow on the local rig at Norway power cost (~$0.24/MTok) instead of buying API credits ($10/MTok — ~40x cheaper). 'Local only' skips the subscription entirely. See COST-COMPARE.md.",
+      "title": "Hybrid workflow \u2014 Claude subscription first, local LLM for overflow",
+      "description": "Monthly cost by output-token usage: use the Claude Max subscription's allowance first (community estimate ~10M tokens/mo \u2014 Anthropic publishes no cap), then run the overflow on the local rig at Norway power cost (~$0.24/MTok) instead of buying API credits ($10/MTok \u2014 ~40x cheaper). 'Local only' skips the subscription entirely. See COST-COMPARE.md.",
       "id": 16,
-      "gridPos": { "h": 8, "w": 24, "x": 0, "y": 27 },
-      "datasource": { "type": "yesoreyeram-infinity-datasource", "uid": "${DS_INFINITY}" },
+      "gridPos": {
+        "h": 6,
+        "w": 8,
+        "x": 8,
+        "y": 16
+      },
+      "datasource": {
+        "type": "yesoreyeram-infinity-datasource",
+        "uid": "${DS_INFINITY}"
+      },
       "targets": [
         {
           "type": "json",
           "refId": "A",
           "source": "url",
           "url": "https://raw.githubusercontent.com/CaptMikeDK/local-llm-strata-opencode/main/grafana/data.json",
-          "url_options": { "method": "GET" },
+          "url_options": {
+            "method": "GET"
+          },
           "root_selector": "$.hybrid",
           "parser": "simple",
           "format": "table",
           "columns": [
-            { "selector": "usage", "text": "Usage (output tok/mo)", "type": "string" },
-            { "selector": "hybrid_cost", "text": "Hybrid: Max + local overflow", "type": "number" },
-            { "selector": "api_cost", "text": "Max + API credits overflow", "type": "number" },
-            { "selector": "local_cost", "text": "Local only (no subscription)", "type": "number" }
+            {
+              "selector": "usage",
+              "text": "Usage (output tok/mo)",
+              "type": "string"
+            },
+            {
+              "selector": "hybrid_cost",
+              "text": "Hybrid: Max + local overflow",
+              "type": "number"
+            },
+            {
+              "selector": "api_cost",
+              "text": "Max + API credits overflow",
+              "type": "number"
+            },
+            {
+              "selector": "local_cost",
+              "text": "Local only (no subscription)",
+              "type": "number"
+            }
           ]
         }
       ],
       "options": {
-        "legend": { "displayMode": "list", "placement": "bottom", "showLegend": true },
-        "tooltip": { "mode": "multi", "sort": "none" },
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom",
+          "showLegend": true
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "none"
+        },
         "showValue": "auto"
       },
       "fieldConfig": {
@@ -485,21 +888,48 @@
         },
         "overrides": [
           {
-            "matcher": { "id": "byName", "options": "Hybrid: Max + local overflow" },
+            "matcher": {
+              "id": "byName",
+              "options": "Hybrid: Max + local overflow"
+            },
             "properties": [
-              { "id": "color", "value": { "mode": "fixed", "fixedColor": "#76b900" } }
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#76b900"
+                }
+              }
             ]
           },
           {
-            "matcher": { "id": "byName", "options": "Max + API credits overflow" },
+            "matcher": {
+              "id": "byName",
+              "options": "Max + API credits overflow"
+            },
             "properties": [
-              { "id": "color", "value": { "mode": "fixed", "fixedColor": "#c4162a" } }
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#c4162a"
+                }
+              }
             ]
           },
           {
-            "matcher": { "id": "byName", "options": "Local only (no subscription)" },
+            "matcher": {
+              "id": "byName",
+              "options": "Local only (no subscription)"
+            },
             "properties": [
-              { "id": "color", "value": { "mode": "fixed", "fixedColor": "#f78166" } }
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#f78166"
+                }
+              }
             ]
           }
         ]
@@ -507,68 +937,141 @@
     },
     {
       "type": "table",
-      "title": "GPU head-to-head — RTX 3080 12 GB (default) vs RTX 3070 8 GB / RTX 3060 12 GB / 8 GB / RTX 3050 8 GB",
+      "title": "GPU head-to-head \u2014 RTX 3080 12 GB (default) vs RTX 3070 8 GB / RTX 3060 12 GB / 8 GB / RTX 3050 8 GB",
       "id": 12,
-      "gridPos": { "h": 8, "w": 24, "x": 0, "y": 35 },
-      "datasource": { "type": "yesoreyeram-infinity-datasource", "uid": "${DS_INFINITY}" },
+      "gridPos": {
+        "h": 6,
+        "w": 24,
+        "x": 0,
+        "y": 22
+      },
+      "datasource": {
+        "type": "yesoreyeram-infinity-datasource",
+        "uid": "${DS_INFINITY}"
+      },
       "targets": [
         {
           "type": "json",
           "refId": "A",
           "source": "url",
           "url": "https://raw.githubusercontent.com/CaptMikeDK/local-llm-strata-opencode/main/grafana/data.json",
-          "url_options": { "method": "GET" },
+          "url_options": {
+            "method": "GET"
+          },
           "root_selector": "$.gpu_compare",
           "parser": "simple",
           "format": "table",
           "columns": [
-            { "selector": "card", "text": "Card", "type": "string" },
-            { "selector": "decode_tps", "text": "Decode (tok/s)", "type": "number" },
-            { "selector": "prefill_tps", "text": "Prefill (tok/s)", "type": "number" },
-            { "selector": "bandwidth_gbs", "text": "Bandwidth (GB/s)", "type": "number" },
-            { "selector": "tgp_w", "text": "TGP (W)", "type": "number" },
-            { "selector": "fits_35b", "text": "35B pack fits?", "type": "string" },
-            { "selector": "status", "text": "Status", "type": "string" }
+            {
+              "selector": "card",
+              "text": "Card",
+              "type": "string"
+            },
+            {
+              "selector": "decode_tps",
+              "text": "Decode (tok/s)",
+              "type": "number"
+            },
+            {
+              "selector": "prefill_tps",
+              "text": "Prefill (tok/s)",
+              "type": "number"
+            },
+            {
+              "selector": "bandwidth_gbs",
+              "text": "Bandwidth (GB/s)",
+              "type": "number"
+            },
+            {
+              "selector": "tgp_w",
+              "text": "TGP (W)",
+              "type": "number"
+            },
+            {
+              "selector": "fits_35b",
+              "text": "35B pack fits?",
+              "type": "string"
+            },
+            {
+              "selector": "status",
+              "text": "Status",
+              "type": "string"
+            }
           ]
         }
       ],
       "options": {
         "cellHeight": "sm",
-        "footer": { "show": false },
+        "footer": {
+          "show": false
+        },
         "showHeader": true
       },
       "fieldConfig": {
-        "defaults": { "custom": { "align": "auto" } },
+        "defaults": {
+          "custom": {
+            "align": "auto"
+          }
+        },
         "overrides": []
       }
     },
     {
       "type": "barchart",
-      "title": "Cost per 1M tokens — Local vs Claude Sonnet API",
-      "description": "Local (this rig) = RTX 3080 12 GB running Qwen4-35B-A3B, electricity at the Norway NO1 average rate. Sonnet API = Claude Sonnet 5.5 output price. Static snapshot — see COST-COMPARE.md.",
+      "title": "Cost per 1M tokens \u2014 Local vs Claude Sonnet API",
+      "description": "Local (this rig) = RTX 3080 12 GB running Qwen4-35B-A3B, electricity at the Norway NO1 average rate. Sonnet API = Claude Sonnet 5.5 output price. Static snapshot \u2014 see COST-COMPARE.md.",
       "id": 13,
-      "gridPos": { "h": 8, "w": 24, "x": 0, "y": 43 },
-      "datasource": { "type": "yesoreyeram-infinity-datasource", "uid": "${DS_INFINITY}" },
+      "gridPos": {
+        "h": 6,
+        "w": 8,
+        "x": 8,
+        "y": 10
+      },
+      "datasource": {
+        "type": "yesoreyeram-infinity-datasource",
+        "uid": "${DS_INFINITY}"
+      },
       "targets": [
         {
           "type": "json",
           "refId": "A",
           "source": "url",
           "url": "https://raw.githubusercontent.com/CaptMikeDK/local-llm-strata-opencode/main/grafana/data.json",
-          "url_options": { "method": "GET" },
+          "url_options": {
+            "method": "GET"
+          },
           "root_selector": "$.cost_compare",
           "parser": "simple",
           "format": "table",
           "columns": [
-            { "selector": "category", "text": "Category", "type": "string" },
-            { "selector": "Local (this rig)", "text": "Local (this rig)", "type": "number" },
-            { "selector": "Sonnet API ($10/MTok)", "text": "Sonnet API ($10/MTok)", "type": "number" }
+            {
+              "selector": "category",
+              "text": "Category",
+              "type": "string"
+            },
+            {
+              "selector": "Local (this rig)",
+              "text": "Local (this rig)",
+              "type": "number"
+            },
+            {
+              "selector": "Sonnet API ($10/MTok)",
+              "text": "Sonnet API ($10/MTok)",
+              "type": "number"
+            }
           ]
         }
       ],
       "options": {
-        "legend": { "displayMode": "list", "placement": "right", "showLegend": true },
-        "tooltip": { "mode": "multi", "sort": "none" },
+        "legend": {
+          "displayMode": "list",
+          "placement": "right",
+          "showLegend": true
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "none"
+        },
         "showValue": "auto",
         "xTickLabelRotation": 0
       },
@@ -583,15 +1086,33 @@
         },
         "overrides": [
           {
-            "matcher": { "id": "byName", "options": "Local (this rig)" },
+            "matcher": {
+              "id": "byName",
+              "options": "Local (this rig)"
+            },
             "properties": [
-              { "id": "color", "value": { "mode": "fixed", "fixedColor": "#76b900" } }
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#76b900"
+                }
+              }
             ]
           },
           {
-            "matcher": { "id": "byName", "options": "Sonnet API ($10/MTok)" },
+            "matcher": {
+              "id": "byName",
+              "options": "Sonnet API ($10/MTok)"
+            },
             "properties": [
-              { "id": "color", "value": { "mode": "fixed", "fixedColor": "#f78166" } }
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#f78166"
+                }
+              }
             ]
           }
         ]
@@ -599,31 +1120,60 @@
     },
     {
       "type": "barchart",
-      "title": "Decode speed — RTX 3080 12 GB vs RTX 3060 8 GB",
-      "description": "RTX 3080 12 GB = measured (this repo's bench). RTX 3060 8 GB = estimated, midpoint of the 20–40 tok/s range in COST-COMPARE.md (spec extrapolation — the Q4_K_XL pack doesn't fit 8 GB; smaller quant / RAM spill).",
+      "title": "Decode speed \u2014 RTX 3080 12 GB vs RTX 3060 8 GB",
+      "description": "RTX 3080 12 GB = measured (this repo's bench). RTX 3060 8 GB = estimated, midpoint of the 20\u201340 tok/s range in COST-COMPARE.md (spec extrapolation \u2014 the Q4_K_XL pack doesn't fit 8 GB; smaller quant / RAM spill).",
       "id": 14,
-      "gridPos": { "h": 8, "w": 12, "x": 0, "y": 51 },
-      "datasource": { "type": "yesoreyeram-infinity-datasource", "uid": "${DS_INFINITY}" },
+      "gridPos": {
+        "h": 6,
+        "w": 8,
+        "x": 16,
+        "y": 10
+      },
+      "datasource": {
+        "type": "yesoreyeram-infinity-datasource",
+        "uid": "${DS_INFINITY}"
+      },
       "targets": [
         {
           "type": "json",
           "refId": "A",
           "source": "url",
           "url": "https://raw.githubusercontent.com/CaptMikeDK/local-llm-strata-opencode/main/grafana/data.json",
-          "url_options": { "method": "GET" },
+          "url_options": {
+            "method": "GET"
+          },
           "root_selector": "$.gpu_diff_decode",
           "parser": "simple",
           "format": "table",
           "columns": [
-            { "selector": "metric", "text": "Metric", "type": "string" },
-            { "selector": "RTX 3080 12 GB", "text": "RTX 3080 12 GB (measured)", "type": "number" },
-            { "selector": "RTX 3060 8 GB", "text": "RTX 3060 8 GB (est.)", "type": "number" }
+            {
+              "selector": "metric",
+              "text": "Metric",
+              "type": "string"
+            },
+            {
+              "selector": "RTX 3080 12 GB",
+              "text": "RTX 3080 12 GB (measured)",
+              "type": "number"
+            },
+            {
+              "selector": "RTX 3060 8 GB",
+              "text": "RTX 3060 8 GB (est.)",
+              "type": "number"
+            }
           ]
         }
       ],
       "options": {
-        "legend": { "displayMode": "list", "placement": "right", "showLegend": true },
-        "tooltip": { "mode": "multi", "sort": "none" },
+        "legend": {
+          "displayMode": "list",
+          "placement": "right",
+          "showLegend": true
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "none"
+        },
         "showValue": "auto",
         "xTickLabelRotation": 0
       },
@@ -638,15 +1188,33 @@
         },
         "overrides": [
           {
-            "matcher": { "id": "byName", "options": "RTX 3080 12 GB (measured)" },
+            "matcher": {
+              "id": "byName",
+              "options": "RTX 3080 12 GB (measured)"
+            },
             "properties": [
-              { "id": "color", "value": { "mode": "fixed", "fixedColor": "#76b900" } }
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#76b900"
+                }
+              }
             ]
           },
           {
-            "matcher": { "id": "byName", "options": "RTX 3060 8 GB (est.)" },
+            "matcher": {
+              "id": "byName",
+              "options": "RTX 3060 8 GB (est.)"
+            },
             "properties": [
-              { "id": "color", "value": { "mode": "fixed", "fixedColor": "#f78166" } }
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#f78166"
+                }
+              }
             ]
           }
         ]
@@ -654,31 +1222,60 @@
     },
     {
       "type": "barchart",
-      "title": "Prefill speed — RTX 3080 12 GB vs RTX 3060 8 GB",
-      "description": "RTX 3080 12 GB = measured (this repo's bench). RTX 3060 8 GB = estimated, midpoint of the 800–1,200 tok/s range in COST-COMPARE.md (spec extrapolation — bandwidth 240 vs 912 GB/s, 3,584 vs 8,960 CUDA cores).",
+      "title": "Prefill speed \u2014 RTX 3080 12 GB vs RTX 3060 8 GB",
+      "description": "RTX 3080 12 GB = measured (this repo's bench). RTX 3060 8 GB = estimated, midpoint of the 800\u20131,200 tok/s range in COST-COMPARE.md (spec extrapolation \u2014 bandwidth 240 vs 912 GB/s, 3,584 vs 8,960 CUDA cores).",
       "id": 15,
-      "gridPos": { "h": 8, "w": 12, "x": 12, "y": 51 },
-      "datasource": { "type": "yesoreyeram-infinity-datasource", "uid": "${DS_INFINITY}" },
+      "gridPos": {
+        "h": 6,
+        "w": 8,
+        "x": 0,
+        "y": 16
+      },
+      "datasource": {
+        "type": "yesoreyeram-infinity-datasource",
+        "uid": "${DS_INFINITY}"
+      },
       "targets": [
         {
           "type": "json",
           "refId": "A",
           "source": "url",
           "url": "https://raw.githubusercontent.com/CaptMikeDK/local-llm-strata-opencode/main/grafana/data.json",
-          "url_options": { "method": "GET" },
+          "url_options": {
+            "method": "GET"
+          },
           "root_selector": "$.gpu_diff_prefill",
           "parser": "simple",
           "format": "table",
           "columns": [
-            { "selector": "metric", "text": "Metric", "type": "string" },
-            { "selector": "RTX 3080 12 GB", "text": "RTX 3080 12 GB (measured)", "type": "number" },
-            { "selector": "RTX 3060 8 GB", "text": "RTX 3060 8 GB (est.)", "type": "number" }
+            {
+              "selector": "metric",
+              "text": "Metric",
+              "type": "string"
+            },
+            {
+              "selector": "RTX 3080 12 GB",
+              "text": "RTX 3080 12 GB (measured)",
+              "type": "number"
+            },
+            {
+              "selector": "RTX 3060 8 GB",
+              "text": "RTX 3060 8 GB (est.)",
+              "type": "number"
+            }
           ]
         }
       ],
       "options": {
-        "legend": { "displayMode": "list", "placement": "right", "showLegend": true },
-        "tooltip": { "mode": "multi", "sort": "none" },
+        "legend": {
+          "displayMode": "list",
+          "placement": "right",
+          "showLegend": true
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "none"
+        },
         "showValue": "auto",
         "xTickLabelRotation": 0
       },
@@ -693,15 +1290,33 @@
         },
         "overrides": [
           {
-            "matcher": { "id": "byName", "options": "RTX 3080 12 GB (measured)" },
+            "matcher": {
+              "id": "byName",
+              "options": "RTX 3080 12 GB (measured)"
+            },
             "properties": [
-              { "id": "color", "value": { "mode": "fixed", "fixedColor": "#76b900" } }
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#76b900"
+                }
+              }
             ]
           },
           {
-            "matcher": { "id": "byName", "options": "RTX 3060 8 GB (est.)" },
+            "matcher": {
+              "id": "byName",
+              "options": "RTX 3060 8 GB (est.)"
+            },
             "properties": [
-              { "id": "color", "value": { "mode": "fixed", "fixedColor": "#f78166" } }
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#f78166"
+                }
+              }
             ]
           }
         ]
