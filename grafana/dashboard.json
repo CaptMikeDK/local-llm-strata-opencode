@@ -350,7 +350,8 @@
     },
     {
       "type": "barchart",
-      "title": "Monthly cost vs Claude Pro ($20/mo)",
+      "title": "Monthly cost vs Claude subscriptions (Pro / Max / Ultra)",
+      "description": "Local power cost by region (Norway NO1 / UK / US) at 1, 4 and 8 GPU-hours per day, next to the flat Claude subscription prices. Break-even: local power only matches Pro at ~4–8 h/day, Max at ~21 h/day (UK only), Ultra never. See COST-COMPARE.md.",
       "id": 10,
       "gridPos": { "h": 8, "w": 12, "x": 12, "y": 12 },
       "datasource": { "type": "yesoreyeram-infinity-datasource", "uid": "${DS_INFINITY}" },
@@ -369,7 +370,9 @@
             { "selector": "Norway", "text": "Norway NO1", "type": "number" },
             { "selector": "UK", "text": "UK avg", "type": "number" },
             { "selector": "US", "text": "US avg", "type": "number" },
-            { "selector": "ClaudePro", "text": "Claude Pro", "type": "number" }
+            { "selector": "ClaudePro", "text": "Claude Pro ($20)", "type": "number" },
+            { "selector": "ClaudeMax", "text": "Claude Max ($100)", "type": "number" },
+            { "selector": "ClaudeUltra", "text": "Claude Ultra ($200)", "type": "number" }
           ]
         }
       ],
@@ -389,9 +392,21 @@
         },
         "overrides": [
           {
-            "matcher": { "id": "byName", "options": "Claude Pro" },
+            "matcher": { "id": "byName", "options": "Claude Pro ($20)" },
             "properties": [
               { "id": "color", "value": { "mode": "fixed", "fixedColor": "red" } }
+            ]
+          },
+          {
+            "matcher": { "id": "byName", "options": "Claude Max ($100)" },
+            "properties": [
+              { "id": "color", "value": { "mode": "fixed", "fixedColor": "#f78166" } }
+            ]
+          },
+          {
+            "matcher": { "id": "byName", "options": "Claude Ultra ($200)" },
+            "properties": [
+              { "id": "color", "value": { "mode": "fixed", "fixedColor": "#c4162a" } }
             ]
           }
         ]
@@ -401,7 +416,7 @@
       "type": "table",
       "title": "Break-even & limits",
       "id": 11,
-      "gridPos": { "h": 5, "w": 24, "x": 0, "y": 20 },
+      "gridPos": { "h": 7, "w": 24, "x": 0, "y": 20 },
       "datasource": { "type": "yesoreyeram-infinity-datasource", "uid": "${DS_INFINITY}" },
       "targets": [
         {
@@ -433,7 +448,7 @@
       "type": "table",
       "title": "GPU head-to-head — RTX 3080 12 GB (default) vs RTX 3060 8 GB / RTX 3050 8 GB",
       "id": 12,
-      "gridPos": { "h": 8, "w": 24, "x": 0, "y": 25 },
+      "gridPos": { "h": 8, "w": 24, "x": 0, "y": 27 },
       "datasource": { "type": "yesoreyeram-infinity-datasource", "uid": "${DS_INFINITY}" },
       "targets": [
         {
@@ -471,7 +486,7 @@
       "title": "Cost per 1M tokens — Local vs Claude Sonnet API",
       "description": "Local (this rig) = RTX 3080 12 GB running Qwen4-35B-A3B, electricity at the Norway NO1 average rate. Sonnet API = Claude Sonnet 5.5 output price. Static snapshot — see COST-COMPARE.md.",
       "id": 13,
-      "gridPos": { "h": 8, "w": 24, "x": 0, "y": 33 },
+      "gridPos": { "h": 8, "w": 24, "x": 0, "y": 35 },
       "datasource": { "type": "yesoreyeram-infinity-datasource", "uid": "${DS_INFINITY}" },
       "targets": [
         {
@@ -526,7 +541,7 @@
       "title": "Decode speed — RTX 3080 12 GB vs RTX 3060 8 GB",
       "description": "RTX 3080 12 GB = measured (this repo's bench). RTX 3060 8 GB = estimated, midpoint of the 20–40 tok/s range in COST-COMPARE.md (spec extrapolation — the Q4_K_XL pack doesn't fit 8 GB; smaller quant / RAM spill).",
       "id": 14,
-      "gridPos": { "h": 8, "w": 12, "x": 0, "y": 41 },
+      "gridPos": { "h": 8, "w": 12, "x": 0, "y": 43 },
       "datasource": { "type": "yesoreyeram-infinity-datasource", "uid": "${DS_INFINITY}" },
       "targets": [
         {
@@ -581,7 +596,7 @@
       "title": "Prefill speed — RTX 3080 12 GB vs RTX 3060 8 GB",
       "description": "RTX 3080 12 GB = measured (this repo's bench). RTX 3060 8 GB = estimated, midpoint of the 800–1,200 tok/s range in COST-COMPARE.md (spec extrapolation — bandwidth 240 vs 912 GB/s, 3,584 vs 8,960 CUDA cores).",
       "id": 15,
-      "gridPos": { "h": 8, "w": 12, "x": 12, "y": 41 },
+      "gridPos": { "h": 8, "w": 12, "x": 12, "y": 43 },
       "datasource": { "type": "yesoreyeram-infinity-datasource", "uid": "${DS_INFINITY}" },
       "targets": [
         {

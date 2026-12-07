@@ -56,6 +56,35 @@ for hours in (1, 4, 8):
     monthly[f"{hours} h/day"] = {name: round(rate * kwh_month, 1) for name, rate in regions.items()}
 
 pro = prices["claude"]["pro_usd_month"]
+cmax = prices["claude"]["max_usd_month"]
+cultra = prices["claude"]["ultra_usd_month"]
+
+
+# Break-even: daily GPU hours where local electricity == a flat subscription.
+# A day only has 24 h, so anything above that is "never" (unreachable).
+def _be_hours(plan_usd, rate_usd_kwh):
+    return plan_usd / (30 * kw * rate_usd_kwh)
+
+
+def _be_label(plan_usd):
+    # Daily GPU hours where local electricity equals the subscription, per
+    # region. A day has 24 h, so a break-even above 24 h/day is unreachable.
+    hrs = {name: _be_hours(plan_usd, rate) for name, rate in regions.items()}
+    reachable = {n: h for n, h in hrs.items() if h <= 24}
+    if not reachable:
+        # Even the cheapest-power region can't reach it within a day.
+        return f"never — needs {min(hrs.values()):.0f}+ h/day"
+    if len(reachable) == len(hrs):
+        lo = min(reachable.values())
+        hi = max(reachable.values())
+        lo_n = min(reachable, key=reachable.get)
+        hi_n = max(reachable, key=reachable.get)
+        return f"~{lo:.0f}–{hi:.0f} h/day ({lo_n}–{hi_n})"
+    # Mixed: only the dearest-power region(s) can reach it in 24 h.
+    easy_n = min(reachable, key=reachable.get)
+    never = "/".join(n for n in hrs if n not in reachable)
+    return f"~{reachable[easy_n]:.0f} h/day ({easy_n}); never in {never}"
+
 
 # Quick lookup for the 3080-vs-3060 8 GB diff panels below.
 _gc = {g["card"]: g for g in prices["gpu_compare"]["gpus"]}
@@ -72,6 +101,8 @@ data = {
         "kwh_per_mtok": kwh_per_mtok,
         "tokens_per_day_m": tokens_per_day_m,
         "claude_pro_usd": pro,
+        "claude_max_usd": cmax,
+        "claude_ultra_usd": cultra,
         "sonnet_api_usd_mtok": prices["claude"]["sonnet_api_usd_mtok"],
     },
     "stats": [
@@ -107,12 +138,17 @@ data = {
             "UK": vals["UK"],
             "US": vals["US"],
             "ClaudePro": pro,
+            "ClaudeMax": cmax,
+            "ClaudeUltra": cultra,
         }
         for usage, vals in monthly.items()
     ],
     "breakeven": [
         {"item": "GPU payback vs Claude Pro", "value": "~30 months"},
         {"item": "vs Sonnet API (heavy use)", "value": "~2 weeks"},
+        {"item": "Local power = Claude Pro at", "value": _be_label(pro)},
+        {"item": "Local power = Claude Max at", "value": _be_label(cmax)},
+        {"item": "Local power = Claude Ultra at", "value": _be_label(cultra)},
         {"item": "Caps", "value": "None — only limit: 131K context"},
     ],
     "gpu_compare": [

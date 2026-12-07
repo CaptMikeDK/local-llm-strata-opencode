@@ -28,6 +28,10 @@
   "claude": {
     "pro_usd_month": 20,
     "pro_note": "Claude Pro $20/mo (~199 NOK), usage-capped",
+    "max_usd_month": 100,
+    "max_note": "Claude Max $100/mo — 5x Pro usage + $100/mo API credits",
+    "ultra_usd_month": 200,
+    "ultra_note": "Claude Ultra $200/mo — 10x Pro usage, no 5-hour limits",
     "sonnet_api_usd_mtok": 10,
     "sonnet_note": "Claude Sonnet 5.5 API output price per 1M tokens"
   },

@@ -12,6 +12,8 @@
     "kwh_per_mtok": 1.16,
     "tokens_per_day_m": 10.5,
     "claude_pro_usd": 20,
+    "claude_max_usd": 100,
+    "claude_ultra_usd": 200,
     "sonnet_api_usd_mtok": 10
   },
   "stats": [
@@ -116,21 +118,27 @@
       "Norway": 3.2,
       "UK": 4.7,
       "US": 2.6,
-      "ClaudePro": 20
+      "ClaudePro": 20,
+      "ClaudeMax": 100,
+      "ClaudeUltra": 200
     },
     {
       "usage": "4 h/day",
       "Norway": 13.0,
       "UK": 18.9,
       "US": 10.4,
-      "ClaudePro": 20
+      "ClaudePro": 20,
+      "ClaudeMax": 100,
+      "ClaudeUltra": 200
     },
     {
       "usage": "8 h/day",
       "Norway": 25.9,
       "UK": 37.9,
       "US": 20.8,
-      "ClaudePro": 20
+      "ClaudePro": 20,
+      "ClaudeMax": 100,
+      "ClaudeUltra": 200
     }
   ],
   "breakeven": [
@@ -141,6 +149,18 @@
     {
       "item": "vs Sonnet API (heavy use)",
       "value": "~2 weeks"
+    },
+    {
+      "item": "Local power = Claude Pro at",
+      "value": "~4\u20138 h/day (UK\u2013US)"
+    },
+    {
+      "item": "Local power = Claude Max at",
+      "value": "~21 h/day (UK); never in Norway/US"
+    },
+    {
+      "item": "Local power = Claude Ultra at",
+      "value": "never \u2014 needs 42+ h/day"
     },
     {
       "item": "Caps",
