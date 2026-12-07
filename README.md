@@ -17,7 +17,7 @@ loopback only.
 | Time to first token | **0.47 s** on a short prompt |
 | Speculative acceptance (MTP) | **72%** of draft tokens |
 | Model in VRAM | 9.7 / 12 GB — with a **131K-token context** |
-| Disk reads | ~6 GB/s NVMe → the 10 GB model loads in **~2 s** |
+| Disk reads | ~6 GB/s NVMe → the ~10 GB resident slice loads in **~2 s** |
 
 ## ⚡ Easy install — three commands
 

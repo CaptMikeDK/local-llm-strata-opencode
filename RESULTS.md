@@ -113,7 +113,7 @@ the actual NVMe media. (`winsat disk` was unusable — it requires elevation.)
 | C: (Kingston 1 TB, OS) | 2,620.4 MiB/s | **5,928.9 MiB/s** | 70.6 MiB/s (18,063 IOPS) |
 | F: (Kingston 2 TB, models) | 1,950.4 MiB/s | **5,795.1 MiB/s** | 60.9 MiB/s (15,590 IOPS) |
 
-→ At ~6 GB/s sequential read, the ~10 GB model pack loads into VRAM in
+→ At ~6 GB/s sequential read, the ~10 GB resident slice loads into VRAM in
 **~2 seconds**. Model switches are effectively instant.
 
 ## Cleanup performed before testing
