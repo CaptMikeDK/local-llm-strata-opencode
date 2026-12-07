@@ -80,6 +80,27 @@ your main conversation to a crawl.
 - GPU utilization: **98%** during the bench
 - System power draw under load: ~450 W at the wall
 
+## Live monitoring (Strata dashboard)
+
+The Strata monitor during a real work session — idle between requests, after
+a day of agent use:
+
+![Strata live monitor](assets/strata-monitor.png)
+
+| Reading | Value |
+|---|---|
+| Last request | 292 tokens @ 120.8 tok/s |
+| Decode / prefill (live) | 120.8 / 3,169 tok/s — matches the benchmark |
+| VRAM | 10.0 / 12 GB (KV$ cache loaded; experts 1.9 / 3.8 GB) |
+| Context fill | 46% (60K / 131K tokens) · system RAM 4.5 / 64 GB |
+| Power | 96 W of 350 W level · GPU fan 0% · GPU 1,710 MHz · CPU 45°C |
+| Energy since engine start | **268.1 Wh** |
+| SSD temperature | 33°C |
+
+The recent-requests panel shows the conversation cache at work: prompts of
+63K–95K tokens with 23K–95K tokens reused (VRAM hit rate 73–84%), so repeated
+context costs almost nothing to reprocess.
+
 ## Disk benchmark
 
 Method: custom `scripts/disk_bench.py` — unbuffered I/O via Win32
