@@ -186,6 +186,47 @@ Treat all 3060 numbers as order-of-magnitude planning figures, not promises.
 
 ![GPU tiers for Qwen4-35B-A3B Q4](assets/gpu-tiers.png)
 
+### Real-world proof: a 3060 Ti running a 180B MoE over RAM (measured)
+
+The estimates above are extrapolations. For a **measured** 3060-class + Strata
+reference, see **[emoubarak/strata-flash-next-egpu](https://github.com/emoubarak/strata-flash-next-egpu)**:
+**Qwen3.8-Flash-Next 180B** (~6B active MoE, Q2_0, ~66 GB) running on an
+**RTX 3060 Ti 8 GB** over OCuLink (PCIe Gen4 x4), with the MoE experts
+offloaded to **~41–45 GB of system RAM**. Nothing estimated — dated benchmarks
+in the repo.
+
+| Test (Gen4 link, 64k ctx) | Prompt read | Generation |
+|---|---:|---:|
+| Long prompt (7,893 tok) | **~390 t/s** | 52–55 t/s |
+| Code rewrite (931 tok) | ~209 t/s | **82 t/s** (97% draft acceptance) |
+
+Why this matters for the 3060 story above:
+
+- **It validates the RAM-offload escape hatch.** The 8 GB estimate above leans on
+  "let Strata spill MoE experts to system RAM" — this repo proves that path works
+  in practice, and scales far beyond our 35B: a **180B** model on the same 8 GB
+  card, at usable speeds.
+- **Decode is CPU/VRAM-bound, not PCIe-bound.** Even at a healthy 6.68 GB/s link,
+  `--pcie-frac 0` (no expert streaming over PCIe during decode) wins — the same
+  reason the 3060 8 GB estimate is wide: what matters is how much stays resident
+  and your RAM speed, not the PCIe generation.
+- **The 3060 Ti is the stronger sibling.** 4,864 CUDA cores / 448 GB/s vs the
+  plain 3060's 3,584 / 360 GB/s — so treat the repo's numbers as a *floor* for a
+  Ti, and the plain-3060 estimates above as the conservative case.
+- **Two config traps are load-bearing** (from the repo): `STRATA_PREFILL_CPU_SHARE=1`
+  (without it, long reads collapse to ~140 t/s) and keeping 9+ expert layers off
+  the card (9 layers = `cudaMalloc failed` at 7.6/8 GB used).
+
+There's also a follow-up on the same mini PC with an **RTX 3080 20 GB**
+([emoubarak/strata-flash-next-rtx3080-20gb](https://github.com/emoubarak/strata-flash-next-rtx3080-20gb)):
+~2,000 t/s prompt reads, 110–204 t/s generation — a useful ceiling marker for how
+far this model family scales when VRAM stops being the bottleneck.
+
+**Bottom line for 3060 owners:** the 35B Q4 pack is the comfortable daily driver
+(12 GB card) or a tight fit with RAM assist (8 GB card); and if you ever outgrow
+it, the same Strata + RAM-offload stack reaches 180B-class models on the very
+same card. Cost story is unchanged — it's still electricity only, no caps.
+
 ## Multi-GPU rigs (if you meant 8+ GPUs)
 
 The Strata engine used here is **single-GPU**. An 8-GPU box changes the math
