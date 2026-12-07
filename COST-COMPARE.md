@@ -184,6 +184,8 @@ bandwidth-bound, prefill compute-bound:
 
 Treat all 3060 numbers as order-of-magnitude planning figures, not promises.
 
+![GPU tiers for Qwen4-35B-A3B Q4](assets/gpu-tiers.png)
+
 ## Multi-GPU rigs (if you meant 8+ GPUs)
 
 The Strata engine used here is **single-GPU**. An 8-GPU box changes the math

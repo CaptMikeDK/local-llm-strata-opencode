@@ -85,11 +85,14 @@ Engine flags of note:
 - **Everything on NVMe** — the model loads fast and stays resident (~9.9 GB in
   VRAM), so there is no disk traffic during generation.
 
+![VRAM budget on the RTX 3080](assets/vram-budget.png)
+
 ## Reproducing the benchmark
 
 ```bash
 python scripts/strata_bench.py                      # warmup + decode ×3 + prefill ×4 + concurrency ×4
 uv run --with matplotlib python scripts/chart.py    # renders the dashboard PNG
+uv run --with matplotlib --with numpy python scripts/extra_charts.py  # latency, VRAM, disk, GPU-tier charts
 python scripts/disk_bench.py C: F:                  # unbuffered NVMe test (drives as args)
 ```
 

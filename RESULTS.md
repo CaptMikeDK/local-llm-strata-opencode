@@ -74,11 +74,15 @@ Each request held **114–124 tok/s**; the engine interleaves streams, giving
 batch. For a single interactive user this means background agents don't slow
 your main conversation to a crawl.
 
+![Where request time goes](assets/latency-anatomy.png)
+
 ### Resource usage
 
 - VRAM: **9.7 / 12.0 GB** resident (model + int8 KV + vision tower)
 - GPU utilization: **98%** during the bench
 - System power draw under load: ~450 W at the wall
+
+![VRAM budget](assets/vram-budget.png)
 
 ## Live monitoring (Strata dashboard)
 
@@ -115,6 +119,8 @@ the actual NVMe media. (`winsat disk` was unusable — it requires elevation.)
 
 → At ~6 GB/s sequential read, the ~10 GB resident slice loads into VRAM in
 **~2 seconds**. Model switches are effectively instant.
+
+![NVMe disk benchmark](assets/disk-bench.png)
 
 ## Cleanup performed before testing
 
