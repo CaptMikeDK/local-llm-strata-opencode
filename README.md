@@ -1,4 +1,4 @@
-# Local LLM stack: Strata + OpenCode on one RTX 3080
+# Local LLM stack: Strata + OpenCode on one RTX 3080 12 GB
 
 A fully local AI coding stack: [Strata](https://github.com/strata-local) serving
 **Qwen4-35B-A3B** (a 35B-parameter Mixture-of-Experts model with only 3B active

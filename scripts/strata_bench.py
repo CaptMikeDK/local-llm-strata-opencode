@@ -1,4 +1,4 @@
-"""Strata speed test: Qwen4-35B-A3B on RTX 3080.
+"""Strata speed test: Qwen4-35B-A3B on RTX 3080 12 GB.
 
 Phases:
   1. warmup (excluded from results)
