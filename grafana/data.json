@@ -178,6 +178,15 @@
       "fits_35b": "yes"
     },
     {
+      "card": "RTX 3060 12 GB",
+      "decode_tps": 55,
+      "prefill_tps": 1450,
+      "tgp_w": 170,
+      "bandwidth_gbs": 360,
+      "status": "estimated",
+      "fits_35b": "yes"
+    },
+    {
       "card": "RTX 3060 8 GB",
       "decode_tps": 30,
       "prefill_tps": 1000,

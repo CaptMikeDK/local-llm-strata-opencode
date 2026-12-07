@@ -446,7 +446,7 @@
     },
     {
       "type": "table",
-      "title": "GPU head-to-head — RTX 3080 12 GB (default) vs RTX 3060 8 GB / RTX 3050 8 GB",
+      "title": "GPU head-to-head — RTX 3080 12 GB (default) vs RTX 3060 12 GB / 8 GB / RTX 3050 8 GB",
       "id": 12,
       "gridPos": { "h": 8, "w": 24, "x": 0, "y": 27 },
       "datasource": { "type": "yesoreyeram-infinity-datasource", "uid": "${DS_INFINITY}" },
