@@ -113,6 +113,34 @@ full day of agent-driven coding with large contexts).
 | 16–24 GB | Higher quants, longer context, vision + bigger KV resident |
 | 2×24 GB+ | 70B-class dense or larger MoE at good quants |
 
+### RTX 3060 (8 or 12 GB) — estimated tokens
+
+**Not measured** — extrapolated from the measured 3080 run using spec ratios:
+memory bandwidth 360 GB/s (12 GB, 192-bit) or 240 GB/s (8 GB, 128-bit) vs the
+3080's 760 GB/s, and 3,584 CUDA cores vs 8,704 (~0.41× compute). Decode is
+bandwidth-bound, prefill compute-bound:
+
+| | RTX 3080 12 GB (measured) | RTX 3060 12 GB (est.) | RTX 3060 8 GB (est.) |
+|---|---|---|---|
+| Decode | 121.8 tok/s | **~50–60 tok/s** | **~20–40 tok/s** |
+| Prefill | 3,606 tok/s | ~1,400–1,500 tok/s | ~800–1,200 tok/s |
+| TTFT (short / 6.9K prompt) | 0.47 / 1.95 s | ~1.0 / ~4.5 s | ~1.3 / ~6 s |
+| Fits Q4_K_XL pack (9.7 GB)? | yes | yes, tight (lower `--kv-resident`) | **no** |
+
+- **3060 12 GB:** the pack fits (9.7 GB resident + 2 GB reserve ≈ 11.7 of 12 GB)
+  but with little headroom — drop `--kv-resident` to 8192 and keep context
+  moderate. Still a very usable daily driver at ~half the 3080's speed on
+  ~half the power (170 W vs 320 W TGP).
+- **3060 8 GB:** the Q4_K_XL pack does **not** fit. Use the compact pack or a
+  smaller quant, or let Strata spill MoE experts to system RAM — the second
+  option is why the estimate is a wide range: expert traffic then crosses
+  PCIe/RAM instead of VRAM and decode can land anywhere in ~20–40 tok/s
+  depending on how much stays resident and your RAM speed.
+- Energy per token rises (~1.5× the 3080's 1.03 kWh/MTok) because the card is
+  slower, not because it draws more — absolute cost stays pocket change.
+
+Treat all 3060 numbers as order-of-magnitude planning figures, not promises.
+
 ## Multi-GPU rigs (if you meant 8+ GPUs)
 
 The Strata engine used here is **single-GPU**. An 8-GPU box changes the math
