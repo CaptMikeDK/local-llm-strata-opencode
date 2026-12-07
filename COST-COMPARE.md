@@ -4,6 +4,8 @@ Comparing **Claude (API + subscriptions)** against **running a local model on a
 consumer GPU with 8 GB+ VRAM** — using the measured numbers from this machine
 (RTX 3080 12 GB, Qwen4-35B-A3B UD-Q4_K_XL via Strata).
 
+![Claude vs. local cost comparison](assets/cost-compare.png)
+
 > Interpretation note: "8+ GPU" is read as *a single GPU with 8 GB+ VRAM*.
 > A multi-GPU rig section is at the bottom.
 
