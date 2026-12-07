@@ -87,6 +87,49 @@ rig generates **~0.44M tokens per hour, ~10.5M per day** at full tilt, 24/7 —
 roughly a Pro-scale allowance every day, forever, for electricity only. The
 only "limit" is your patience and the 131K context window (vs. Claude's 1M).
 
+## Head-to-head: Claude Pro ($20/mo) vs. this local setup
+
+The most common question: *"isn't a $20 subscription cheaper than a GPU?"*
+
+| | Claude Pro ($20/mo) | Local (this setup) |
+|---|---|---|
+| Price | **$20/mo** (~199 NOK; $17/mo billed annually) — forever | **Electricity only** — no caps, ever |
+| Models | Sonnet 5.5 + Opus 5.5 within limits; **Fable 5.2 = purchased usage-credits only** (not in the base allowance) | Qwen4-35B-A3B — good everyday coding, **weaker than Sonnet/Opus on hard reasoning and long-horizon agent work** |
+| Token cap | **None published.** Real limits: 5-hour session + weekly reset, both at 1× baseline | Unlimited |
+| In practice | Heavy Claude Code users report hitting the 5-hour cap in **1–3 h**; an agentic turn burns 2K–20K tokens, so a hard day ≈ 0.1–1M output tokens before you're locked out *(community estimates — Anthropic publishes no numbers)* | ~10.5M output tokens per 24 h at full tilt |
+| Over the cap | Buy usage credits (API-priced: Sonnet ≈ $10/1M output) or upgrade → Max $100/mo | Never |
+| Extras | Claude Code included · up to 1M context · claude.ai + Code + Desktop share one budget | Offline, loopback-only, no account |
+| Data | Your prompts go to Anthropic's servers | Nothing leaves the machine |
+
+**The break-even math (Norway prices):**
+
+- Pro costs 199 NOK/mo, forever. Local electricity for this rig: 10–47 NOK/mo
+  at 1 h/day, 38–189 NOK at 4 h/day, 77–378 NOK at 8 h/day (Tromsø Dec →
+  Oslo Dec — see the Norway section below).
+- You'd have to run the GPU **~5.5 h/day in December in Oslo** (or ~9 h/day
+  on the yearly average) before local electricity alone exceeds the Pro
+  subscription. Tromsø and yearly-average prices stay under Pro at *any*
+  usage level.
+- The GPU itself (~6,000 NOK / ~$600) is sunk: vs. Pro that's a **~30-month
+  payback** if you'd otherwise subscribe; if you wouldn't have subscribed at
+  all, local's marginal cost is pocket change.
+- The trap in Pro's pricing: the caps are invisible until you hit them. One
+  heavy agentic morning can end your 5 hours — then it's usage credits or
+  nothing until the reset.
+
+**Verdict:**
+
+- **Pro wins if** you want frontier-quality output (Opus/Fable-class
+  reasoning), zero maintenance, and a polished agentic harness — and your
+  usage fits inside the hidden caps.
+- **Local wins if** volume matters more than peak quality — unlimited tokens,
+  no rate-limit anxiety, overnight/batch jobs, privacy, offline. At Norwegian
+  power prices it's never more expensive than Pro unless you're in the south
+  in winter *and* running the GPU all day.
+- **The rational mix:** local for the 90% everyday coding, Pro only if you
+  regularly need the hard 10% — and note Pro's Fable gating means the *best*
+  model still costs extra credits on top of the $20.
+
 ## A realistic agentic-coding day
 
 Assume heavy use: **5M input + 0.5M output tokens per day** (typical of a
