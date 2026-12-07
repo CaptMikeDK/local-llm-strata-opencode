@@ -158,6 +158,15 @@
       "fits_35b": "yes"
     },
     {
+      "card": "RTX 3060 8 GB",
+      "decode_tps": 30,
+      "prefill_tps": 1000,
+      "tgp_w": 170,
+      "bandwidth_gbs": 240,
+      "status": "estimated",
+      "fits_35b": "no"
+    },
+    {
       "card": "RTX 3050 8 GB",
       "decode_tps": 25,
       "prefill_tps": 750,
@@ -165,6 +174,20 @@
       "bandwidth_gbs": 224,
       "status": "estimated",
       "fits_35b": "no"
+    }
+  ],
+  "gpu_diff_decode": [
+    {
+      "metric": "Decode (tok/s)",
+      "RTX 3080 12 GB": 121.8,
+      "RTX 3060 8 GB": 30
+    }
+  ],
+  "gpu_diff_prefill": [
+    {
+      "metric": "Prefill (tok/s)",
+      "RTX 3080 12 GB": 3606,
+      "RTX 3060 8 GB": 1000
     }
   ],
   "cost_compare": [

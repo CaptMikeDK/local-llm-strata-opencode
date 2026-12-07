@@ -57,6 +57,9 @@ for hours in (1, 4, 8):
 
 pro = prices["claude"]["pro_usd_month"]
 
+# Quick lookup for the 3080-vs-3060 8 GB diff panels below.
+_gc = {g["card"]: g for g in prices["gpu_compare"]["gpus"]}
+
 # ------------------------------------------------------------------- assemble
 data = {
     "meta": {
@@ -123,6 +126,23 @@ data = {
             "fits_35b": "yes" if g["fits_35b"] else "no",
         }
         for g in prices["gpu_compare"]["gpus"]
+    ],
+    # 3080-vs-3060 8 GB head-to-head diff (wide format: one row per metric,
+    # one numeric column per card -> two-entry legend, green vs orange).
+    # 3060 8 GB figures are midpoints of the estimated ranges in COST-COMPARE.md.
+    "gpu_diff_decode": [
+        {
+            "metric": "Decode (tok/s)",
+            "RTX 3080 12 GB": _gc["RTX 3080 12 GB"]["decode_tps"],
+            "RTX 3060 8 GB": _gc["RTX 3060 8 GB"]["decode_tps"],
+        }
+    ],
+    "gpu_diff_prefill": [
+        {
+            "metric": "Prefill (tok/s)",
+            "RTX 3080 12 GB": _gc["RTX 3080 12 GB"]["prefill_tps"],
+            "RTX 3060 8 GB": _gc["RTX 3060 8 GB"]["prefill_tps"],
+        }
     ],
     # Two-series local-vs-API comparison for the "Cost per 1M tokens" panel.
     # Wide format (one row, two numeric columns) so the Grafana bar chart shows

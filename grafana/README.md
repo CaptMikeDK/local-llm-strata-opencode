@@ -14,7 +14,7 @@ datasource plugin.
 
 | File | Purpose |
 |---|---|
-| `dashboard.json` | Importable Grafana dashboard (13 panels) |
+| `dashboard.json` | Importable Grafana dashboard (15 panels) |
 | `data.json` | Generated panel data — **do not edit by hand** |
 | `prices.json` | **Inputs** — power wattages, electricity prices, Claude pricing |
 | `build_data.py` | Regenerates `data.json` from `prices.json` + `../results/results.json` |
@@ -84,6 +84,11 @@ so **any change goes live after you push** — no Grafana restart needed.
 6. **Break-even & limits** — GPU payback, caps
 7. **Cost per 1M tokens — Local vs Claude Sonnet API** — headline bar chart,
    "Local (this rig)" (green) vs "Sonnet API ($10/MTok)" (orange)
+8. **GPU head-to-head** — spec table: RTX 3080 12 GB (default, measured) vs
+   RTX 3060 8 GB / RTX 3050 8 GB (estimated)
+9. **Decode / Prefill — RTX 3080 12 GB vs RTX 3060 8 GB** — side-by-side bar
+   charts showing the diff; green = measured 3080, orange = estimated 3060 8 GB
+   (midpoints of the COST-COMPARE.md ranges)
 
 ## Caveats
 

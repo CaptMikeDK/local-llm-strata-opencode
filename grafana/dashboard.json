@@ -431,7 +431,7 @@
     },
     {
       "type": "table",
-      "title": "GPU head-to-head — RTX 3080 12 GB (default) vs RTX 3050 8 GB",
+      "title": "GPU head-to-head — RTX 3080 12 GB (default) vs RTX 3060 8 GB / RTX 3050 8 GB",
       "id": 12,
       "gridPos": { "h": 8, "w": 24, "x": 0, "y": 25 },
       "datasource": { "type": "yesoreyeram-infinity-datasource", "uid": "${DS_INFINITY}" },
@@ -514,6 +514,116 @@
           },
           {
             "matcher": { "id": "byName", "options": "Sonnet API ($10/MTok)" },
+            "properties": [
+              { "id": "color", "value": { "mode": "fixed", "fixedColor": "#f78166" } }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "type": "barchart",
+      "title": "Decode speed — RTX 3080 12 GB vs RTX 3060 8 GB",
+      "description": "RTX 3080 12 GB = measured (this repo's bench). RTX 3060 8 GB = estimated, midpoint of the 20–40 tok/s range in COST-COMPARE.md (spec extrapolation — the Q4_K_XL pack doesn't fit 8 GB; smaller quant / RAM spill).",
+      "id": 14,
+      "gridPos": { "h": 8, "w": 12, "x": 0, "y": 41 },
+      "datasource": { "type": "yesoreyeram-infinity-datasource", "uid": "${DS_INFINITY}" },
+      "targets": [
+        {
+          "type": "json",
+          "refId": "A",
+          "source": "url",
+          "url": "https://raw.githubusercontent.com/CaptMikeDK/local-llm-strata-opencode/main/grafana/data.json",
+          "url_options": { "method": "GET" },
+          "root_selector": "$.gpu_diff_decode",
+          "parser": "simple",
+          "format": "table",
+          "columns": [
+            { "selector": "metric", "text": "Metric", "type": "string" },
+            { "selector": "RTX 3080 12 GB", "text": "RTX 3080 12 GB (measured)", "type": "number" },
+            { "selector": "RTX 3060 8 GB", "text": "RTX 3060 8 GB (est.)", "type": "number" }
+          ]
+        }
+      ],
+      "options": {
+        "legend": { "displayMode": "list", "placement": "right", "showLegend": true },
+        "tooltip": { "mode": "multi", "sort": "none" },
+        "showValue": "auto",
+        "xTickLabelRotation": 0
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "none",
+          "custom": {
+            "fillOpacity": 80,
+            "lineWidth": 1,
+            "groupWidth": 0.7
+          }
+        },
+        "overrides": [
+          {
+            "matcher": { "id": "byName", "options": "RTX 3080 12 GB (measured)" },
+            "properties": [
+              { "id": "color", "value": { "mode": "fixed", "fixedColor": "#76b900" } }
+            ]
+          },
+          {
+            "matcher": { "id": "byName", "options": "RTX 3060 8 GB (est.)" },
+            "properties": [
+              { "id": "color", "value": { "mode": "fixed", "fixedColor": "#f78166" } }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "type": "barchart",
+      "title": "Prefill speed — RTX 3080 12 GB vs RTX 3060 8 GB",
+      "description": "RTX 3080 12 GB = measured (this repo's bench). RTX 3060 8 GB = estimated, midpoint of the 800–1,200 tok/s range in COST-COMPARE.md (spec extrapolation — bandwidth 240 vs 912 GB/s, 3,584 vs 8,960 CUDA cores).",
+      "id": 15,
+      "gridPos": { "h": 8, "w": 12, "x": 12, "y": 41 },
+      "datasource": { "type": "yesoreyeram-infinity-datasource", "uid": "${DS_INFINITY}" },
+      "targets": [
+        {
+          "type": "json",
+          "refId": "A",
+          "source": "url",
+          "url": "https://raw.githubusercontent.com/CaptMikeDK/local-llm-strata-opencode/main/grafana/data.json",
+          "url_options": { "method": "GET" },
+          "root_selector": "$.gpu_diff_prefill",
+          "parser": "simple",
+          "format": "table",
+          "columns": [
+            { "selector": "metric", "text": "Metric", "type": "string" },
+            { "selector": "RTX 3080 12 GB", "text": "RTX 3080 12 GB (measured)", "type": "number" },
+            { "selector": "RTX 3060 8 GB", "text": "RTX 3060 8 GB (est.)", "type": "number" }
+          ]
+        }
+      ],
+      "options": {
+        "legend": { "displayMode": "list", "placement": "right", "showLegend": true },
+        "tooltip": { "mode": "multi", "sort": "none" },
+        "showValue": "auto",
+        "xTickLabelRotation": 0
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "none",
+          "custom": {
+            "fillOpacity": 80,
+            "lineWidth": 1,
+            "groupWidth": 0.7
+          }
+        },
+        "overrides": [
+          {
+            "matcher": { "id": "byName", "options": "RTX 3080 12 GB (measured)" },
+            "properties": [
+              { "id": "color", "value": { "mode": "fixed", "fixedColor": "#76b900" } }
+            ]
+          },
+          {
+            "matcher": { "id": "byName", "options": "RTX 3060 8 GB (est.)" },
             "properties": [
               { "id": "color", "value": { "mode": "fixed", "fixedColor": "#f78166" } }
             ]
