@@ -422,10 +422,10 @@
       "title": "Speed \u2014 what we're on",
       "id": 7,
       "gridPos": {
-        "h": 7,
+        "h": 5,
         "w": 8,
         "x": 0,
-        "y": 3
+        "y": 12
       },
       "datasource": {
         "type": "yesoreyeram-infinity-datasource",
@@ -483,10 +483,10 @@
       "title": "Power breakdown (under load)",
       "id": 8,
       "gridPos": {
-        "h": 7,
+        "h": 5,
         "w": 8,
         "x": 8,
-        "y": 3
+        "y": 12
       },
       "datasource": {
         "type": "yesoreyeram-infinity-datasource",
@@ -549,10 +549,10 @@
       "title": "Cost per 1M output tokens ($)",
       "id": 9,
       "gridPos": {
-        "h": 7,
+        "h": 5,
         "w": 8,
         "x": 16,
-        "y": 3
+        "y": 12
       },
       "datasource": {
         "type": "yesoreyeram-infinity-datasource",
@@ -628,10 +628,10 @@
       "description": "Local power cost by region (Norway NO1 / UK / US) at 1, 4 and 8 GPU-hours per day, next to the flat Claude subscription prices. Break-even: local power only matches Pro at ~4\u20138 h/day, Max at ~21 h/day (UK only), Ultra never. See COST-COMPARE.md.",
       "id": 10,
       "gridPos": {
-        "h": 6,
+        "h": 4,
         "w": 8,
         "x": 0,
-        "y": 10
+        "y": 17
       },
       "datasource": {
         "type": "yesoreyeram-infinity-datasource",
@@ -763,10 +763,10 @@
       "title": "Break-even & limits",
       "id": 11,
       "gridPos": {
-        "h": 6,
-        "w": 8,
-        "x": 16,
-        "y": 16
+        "h": 9,
+        "w": 24,
+        "x": 0,
+        "y": 3
       },
       "datasource": {
         "type": "yesoreyeram-infinity-datasource",
@@ -820,10 +820,10 @@
       "description": "Monthly cost by output-token usage: use the Claude Max subscription's allowance first (community estimate ~10M tokens/mo \u2014 Anthropic publishes no cap), then run the overflow on the local rig at Norway power cost (~$0.24/MTok) instead of buying API credits ($10/MTok \u2014 ~40x cheaper). 'Local only' skips the subscription entirely. See COST-COMPARE.md.",
       "id": 16,
       "gridPos": {
-        "h": 6,
-        "w": 8,
-        "x": 8,
-        "y": 16
+        "h": 4,
+        "w": 12,
+        "x": 12,
+        "y": 21
       },
       "datasource": {
         "type": "yesoreyeram-infinity-datasource",
@@ -940,10 +940,10 @@
       "title": "GPU head-to-head \u2014 RTX 3080 12 GB (default) vs RTX 3070 8 GB / RTX 3060 12 GB / 8 GB / RTX 3050 8 GB",
       "id": 12,
       "gridPos": {
-        "h": 6,
+        "h": 5,
         "w": 24,
         "x": 0,
-        "y": 22
+        "y": 25
       },
       "datasource": {
         "type": "yesoreyeram-infinity-datasource",
@@ -1022,10 +1022,10 @@
       "description": "Local (this rig) = RTX 3080 12 GB running Qwen4-35B-A3B, electricity at the Norway NO1 average rate. Sonnet API = Claude Sonnet 5.5 output price. Static snapshot \u2014 see COST-COMPARE.md.",
       "id": 13,
       "gridPos": {
-        "h": 6,
+        "h": 4,
         "w": 8,
         "x": 8,
-        "y": 10
+        "y": 17
       },
       "datasource": {
         "type": "yesoreyeram-infinity-datasource",
@@ -1124,10 +1124,10 @@
       "description": "RTX 3080 12 GB = measured (this repo's bench). RTX 3060 8 GB = estimated, midpoint of the 20\u201340 tok/s range in COST-COMPARE.md (spec extrapolation \u2014 the Q4_K_XL pack doesn't fit 8 GB; smaller quant / RAM spill).",
       "id": 14,
       "gridPos": {
-        "h": 6,
+        "h": 4,
         "w": 8,
         "x": 16,
-        "y": 10
+        "y": 17
       },
       "datasource": {
         "type": "yesoreyeram-infinity-datasource",
@@ -1226,10 +1226,10 @@
       "description": "RTX 3080 12 GB = measured (this repo's bench). RTX 3060 8 GB = estimated, midpoint of the 800\u20131,200 tok/s range in COST-COMPARE.md (spec extrapolation \u2014 bandwidth 240 vs 912 GB/s, 3,584 vs 8,960 CUDA cores).",
       "id": 15,
       "gridPos": {
-        "h": 6,
-        "w": 8,
+        "h": 4,
+        "w": 12,
         "x": 0,
-        "y": 16
+        "y": 21
       },
       "datasource": {
         "type": "yesoreyeram-infinity-datasource",
