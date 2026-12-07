@@ -178,6 +178,15 @@
       "fits_35b": "yes"
     },
     {
+      "card": "RTX 3070 8 GB",
+      "decode_tps": 53,
+      "prefill_tps": 1700,
+      "tgp_w": 220,
+      "bandwidth_gbs": 448,
+      "status": "estimated",
+      "fits_35b": "no"
+    },
+    {
       "card": "RTX 3060 12 GB",
       "decode_tps": 55,
       "prefill_tps": 1450,

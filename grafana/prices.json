@@ -36,7 +36,7 @@
     "sonnet_note": "Claude Sonnet 5.5 API output price per 1M tokens"
   },
   "gpu_compare": {
-    "_comment": "3080 12 GB is the measured default (primary card for every other panel); 3060 12 GB, 3060 8 GB and 3050 8 GB are spec estimates. Decode/prefill for those are extrapolations — midpoints of the ranges in COST-COMPARE.md.",
+    "_comment": "3080 12 GB is the measured default (primary card for every other panel); 3070 8 GB, 3060 12 GB, 3060 8 GB and 3050 8 GB are spec estimates. Decode/prefill for those are extrapolations from the measured 3080 using spec ratios (decode bandwidth-bound, prefill compute-bound), with an 8 GB RAM-spill penalty where the 9.7 GB pack does not fit.",
     "default_card": "RTX 3080 12 GB",
     "gpus": [
       {
@@ -51,6 +51,19 @@
         "cuda_cores": 8960,
         "status": "measured",
         "fits_35b": true
+      },
+      {
+        "card": "RTX 3070 8 GB",
+        "role": "comparison",
+        "vram_gb": 8,
+        "model": "smaller quant / RAM spill",
+        "decode_tps": 53,
+        "prefill_tps": 1700,
+        "tgp_w": 220,
+        "bandwidth_gbs": 448,
+        "cuda_cores": 5888,
+        "status": "estimated",
+        "fits_35b": false
       },
       {
         "card": "RTX 3060 12 GB",
