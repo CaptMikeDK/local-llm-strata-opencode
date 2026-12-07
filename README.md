@@ -49,6 +49,13 @@ The long way round, with manual configuration and troubleshooting:
 - **[COST-COMPARE.md](COST-COMPARE.md)** — Claude API & subscription pricing vs.
   local running cost: energy math with Norwegian, US, and UK power prices,
   break-even on the GPU, and an honest quality comparison.
+- **[grafana/](grafana/)** — importable Grafana dashboard (15 panels, Infinity
+  datasource reading `data.json` from this repo — no backend): local cost vs
+  Claude Pro/API across Norway/UK/US power prices, plus an **RTX 3080 12 GB vs
+  RTX 3060 8 GB / RTX 3050 8 GB** head-to-head (decode & prefill charts + spec
+  table). Setup: [grafana/README.md](grafana/README.md).
+
+![Grafana dashboard — 3080 12 GB vs 3060 8 GB head-to-head](assets/grafana-gpu-compare.jpeg)
 
 ## Hardware
 
