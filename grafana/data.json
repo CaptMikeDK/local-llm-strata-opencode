@@ -166,5 +166,12 @@
       "status": "estimated",
       "fits_35b": "no"
     }
+  ],
+  "cost_compare": [
+    {
+      "category": "Cost / 1M output tokens",
+      "Local (this rig)": 0.25,
+      "Sonnet API ($10/MTok)": 10
+    }
   ]
 }

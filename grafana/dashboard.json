@@ -465,6 +465,61 @@
         "defaults": { "custom": { "align": "auto" } },
         "overrides": []
       }
+    },
+    {
+      "type": "barchart",
+      "title": "Cost per 1M tokens — Local vs Claude Sonnet API",
+      "description": "Local (this rig) = RTX 3080 12 GB running Qwen4-35B-A3B, electricity at the Norway NO1 average rate. Sonnet API = Claude Sonnet 5.5 output price. Static snapshot — see COST-COMPARE.md.",
+      "id": 13,
+      "gridPos": { "h": 8, "w": 24, "x": 0, "y": 33 },
+      "datasource": { "type": "yesoreyeram-infinity-datasource", "uid": "${DS_INFINITY}" },
+      "targets": [
+        {
+          "type": "json",
+          "refId": "A",
+          "source": "url",
+          "url": "https://raw.githubusercontent.com/CaptMikeDK/local-llm-strata-opencode/main/grafana/data.json",
+          "url_options": { "method": "GET" },
+          "root_selector": "$.cost_compare",
+          "parser": "simple",
+          "format": "table",
+          "columns": [
+            { "selector": "category", "text": "Category", "type": "string" },
+            { "selector": "Local (this rig)", "text": "Local (this rig)", "type": "number" },
+            { "selector": "Sonnet API ($10/MTok)", "text": "Sonnet API ($10/MTok)", "type": "number" }
+          ]
+        }
+      ],
+      "options": {
+        "legend": { "displayMode": "list", "placement": "right", "showLegend": true },
+        "tooltip": { "mode": "multi", "sort": "none" },
+        "showValue": "auto",
+        "xTickLabelRotation": 0
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "currencyUSD",
+          "custom": {
+            "fillOpacity": 80,
+            "lineWidth": 1,
+            "groupWidth": 0.7
+          }
+        },
+        "overrides": [
+          {
+            "matcher": { "id": "byName", "options": "Local (this rig)" },
+            "properties": [
+              { "id": "color", "value": { "mode": "fixed", "fixedColor": "#76b900" } }
+            ]
+          },
+          {
+            "matcher": { "id": "byName", "options": "Sonnet API ($10/MTok)" },
+            "properties": [
+              { "id": "color", "value": { "mode": "fixed", "fixedColor": "#f78166" } }
+            ]
+          }
+        ]
+      }
     }
   ],
   "__inputs": [

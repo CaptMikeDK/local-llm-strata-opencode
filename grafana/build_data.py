@@ -124,6 +124,17 @@ data = {
         }
         for g in prices["gpu_compare"]["gpus"]
     ],
+    # Two-series local-vs-API comparison for the "Cost per 1M tokens" panel.
+    # Wide format (one row, two numeric columns) so the Grafana bar chart shows
+    # a two-entry legend: "Local (this rig)" (green) vs "Sonnet API" (orange).
+    # "Local (this rig)" uses the Norway NO1 rate (the repo's home region).
+    "cost_compare": [
+        {
+            "category": "Cost / 1M output tokens",
+            "Local (this rig)": cost_per_mtok["Norway"],
+            "Sonnet API ($10/MTok)": prices["claude"]["sonnet_api_usd_mtok"],
+        }
+    ],
 }
 
 out = HERE / "data.json"

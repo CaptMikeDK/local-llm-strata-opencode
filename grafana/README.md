@@ -14,7 +14,7 @@ datasource plugin.
 
 | File | Purpose |
 |---|---|
-| `dashboard.json` | Importable Grafana dashboard (11 panels) |
+| `dashboard.json` | Importable Grafana dashboard (13 panels) |
 | `data.json` | Generated panel data — **do not edit by hand** |
 | `prices.json` | **Inputs** — power wattages, electricity prices, Claude pricing |
 | `build_data.py` | Regenerates `data.json` from `prices.json` + `../results/results.json` |
@@ -82,6 +82,8 @@ so **any change goes live after you push** — no Grafana restart needed.
 4. **Cost per 1M output tokens** — Sonnet API vs local in three regions
 5. **Monthly cost vs Claude Pro** — grouped bars at 1/4/8 h/day + Pro reference
 6. **Break-even & limits** — GPU payback, caps
+7. **Cost per 1M tokens — Local vs Claude Sonnet API** — headline bar chart,
+   "Local (this rig)" (green) vs "Sonnet API ($10/MTok)" (orange)
 
 ## Caveats
 
