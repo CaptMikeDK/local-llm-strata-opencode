@@ -30,5 +30,37 @@
     "pro_note": "Claude Pro $20/mo (~199 NOK), usage-capped",
     "sonnet_api_usd_mtok": 10,
     "sonnet_note": "Claude Sonnet 5.5 API output price per 1M tokens"
+  },
+  "gpu_compare": {
+    "_comment": "3080 12 GB is the measured default; 3050 8 GB is a spec estimate. Decode/prefill for the 3050 are extrapolations (see COST-COMPARE.md).",
+    "default_card": "RTX 3080 12 GB",
+    "gpus": [
+      {
+        "card": "RTX 3080 12 GB",
+        "role": "default",
+        "vram_gb": 12,
+        "model": "Qwen4-35B-A3B Q4_K_XL",
+        "decode_tps": 121.8,
+        "prefill_tps": 3606,
+        "tgp_w": 320,
+        "bandwidth_gbs": 912,
+        "cuda_cores": 8960,
+        "status": "measured",
+        "fits_35b": true
+      },
+      {
+        "card": "RTX 3050 8 GB",
+        "role": "budget",
+        "vram_gb": 8,
+        "model": "smaller quant / RAM spill",
+        "decode_tps": 25,
+        "prefill_tps": 750,
+        "tgp_w": 130,
+        "bandwidth_gbs": 224,
+        "cuda_cores": 2560,
+        "status": "estimated",
+        "fits_35b": false
+      }
+    ]
   }
 }

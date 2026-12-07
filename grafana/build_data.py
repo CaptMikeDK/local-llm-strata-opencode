@@ -112,6 +112,18 @@ data = {
         {"item": "vs Sonnet API (heavy use)", "value": "~2 weeks"},
         {"item": "Caps", "value": "None — only limit: 131K context"},
     ],
+    "gpu_compare": [
+        {
+            "card": g["card"],
+            "decode_tps": g["decode_tps"],
+            "prefill_tps": g["prefill_tps"],
+            "tgp_w": g["tgp_w"],
+            "bandwidth_gbs": g["bandwidth_gbs"],
+            "status": g["status"],
+            "fits_35b": "yes" if g["fits_35b"] else "no",
+        }
+        for g in prices["gpu_compare"]["gpus"]
+    ],
 }
 
 out = HERE / "data.json"

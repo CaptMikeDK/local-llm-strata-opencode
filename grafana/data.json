@@ -146,5 +146,25 @@
       "item": "Caps",
       "value": "None \u2014 only limit: 131K context"
     }
+  ],
+  "gpu_compare": [
+    {
+      "card": "RTX 3080 12 GB",
+      "decode_tps": 121.8,
+      "prefill_tps": 3606,
+      "tgp_w": 320,
+      "bandwidth_gbs": 912,
+      "status": "measured",
+      "fits_35b": "yes"
+    },
+    {
+      "card": "RTX 3050 8 GB",
+      "decode_tps": 25,
+      "prefill_tps": 750,
+      "tgp_w": 130,
+      "bandwidth_gbs": 224,
+      "status": "estimated",
+      "fits_35b": "no"
+    }
   ]
 }

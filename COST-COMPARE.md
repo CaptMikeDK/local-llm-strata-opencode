@@ -187,11 +187,35 @@ pack + flags.
   Fine for chat and light coding; not the card for heavy agentic runs. The 6 GB
   3050 (168 GB/s, 70 W) is weaker still — drop to a 7–9B dense model instead.
 
+### RTX 3080 12 GB vs RTX 3050 8 GB — head-to-head
+
+The two cards people ask about most. The **3080 12 GB is the default reference**
+this repo benchmarks; the 3050 8 GB is the budget entry point. Same Ampere family,
+very different outcomes.
+
+| | **RTX 3080 12 GB** *(default)* | RTX 3050 8 GB |
+|---|---|---|
+| GPU | GA102-220 (Ampere) | GA107 (Ampere) |
+| CUDA cores | 8,960 | 2,560 |
+| Memory | 12 GB GDDR6X, 384-bit | 8 GB GDDR6, 128-bit |
+| Bandwidth | **912 GB/s** | 224 GB/s |
+| TGP (repo baseline) | 320 W | 130 W |
+| **Model that fits** | Qwen4-35B-A3B Q4_K_XL | smaller quant / RAM spill |
+| **Decode** | **121.8 tok/s** ✅ measured | ~15–35 tok/s 🔶 estimated |
+| **Prefill** | 3,606 tok/s | ~600–900 tok/s |
+| **35B pack (9.7 GB) fits?** | ✅ yes — 131K context | ❌ no — experts spill to RAM |
+
+**Bottom line:** the 3080 has **~4× the bandwidth** (912 vs 224 GB/s) and **~3.5×
+the cores**, and its 12 GB holds the full 35B pack resident. The 3050's 8 GB can't
+fit Q4_K_XL, so it leans on system-RAM expert spill — fine for chat and light
+coding (~15–35 tok/s), but not the card for heavy agentic runs. The 3080 is the
+one to get if you can; the 3050 is a "make it work" fallback.
+
 ### RTX 3060 (8 or 12 GB) — estimated tokens
 
 **Not measured** — extrapolated from the measured 3080 run using spec ratios:
 memory bandwidth 360 GB/s (12 GB, 192-bit) or 240 GB/s (8 GB, 128-bit) vs the
-3080's 760 GB/s, and 3,584 CUDA cores vs 8,704 (~0.41× compute). Decode is
+3080 12 GB's 912 GB/s, and 3,584 CUDA cores vs 8,960 (~0.40× compute). Decode is
 bandwidth-bound, prefill compute-bound:
 
 | | RTX 3080 12 GB (measured) | RTX 3060 12 GB (est.) | RTX 3060 8 GB (est.) |

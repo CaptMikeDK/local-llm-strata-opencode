@@ -428,6 +428,43 @@
         "defaults": { "custom": { "align": "auto" } },
         "overrides": []
       }
+    },
+    {
+      "type": "table",
+      "title": "GPU head-to-head — RTX 3080 12 GB (default) vs RTX 3050 8 GB",
+      "id": 12,
+      "gridPos": { "h": 8, "w": 24, "x": 0, "y": 25 },
+      "datasource": { "type": "yesoreyeram-infinity-datasource", "uid": "${DS_INFINITY}" },
+      "targets": [
+        {
+          "type": "json",
+          "refId": "A",
+          "source": "url",
+          "url": "https://raw.githubusercontent.com/CaptMikeDK/local-llm-strata-opencode/main/grafana/data.json",
+          "url_options": { "method": "GET" },
+          "root_selector": "$.gpu_compare",
+          "parser": "simple",
+          "format": "table",
+          "columns": [
+            { "selector": "card", "text": "Card", "type": "string" },
+            { "selector": "decode_tps", "text": "Decode (tok/s)", "type": "number" },
+            { "selector": "prefill_tps", "text": "Prefill (tok/s)", "type": "number" },
+            { "selector": "bandwidth_gbs", "text": "Bandwidth (GB/s)", "type": "number" },
+            { "selector": "tgp_w", "text": "TGP (W)", "type": "number" },
+            { "selector": "fits_35b", "text": "35B pack fits?", "type": "string" },
+            { "selector": "status", "text": "Status", "type": "string" }
+          ]
+        }
+      ],
+      "options": {
+        "cellHeight": "sm",
+        "footer": { "show": false },
+        "showHeader": true
+      },
+      "fieldConfig": {
+        "defaults": { "custom": { "align": "auto" } },
+        "overrides": []
+      }
     }
   ],
   "__inputs": [
