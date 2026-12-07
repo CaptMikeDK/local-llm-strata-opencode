@@ -1,0 +1,236 @@
+# Claude vs. local: what it actually costs
+
+Comparing **Claude (API + subscriptions)** against **running a local model on a
+consumer GPU with 8 GB+ VRAM** — using the measured numbers from this machine
+(RTX 3080 12 GB, Qwen4-35B-A3B UD-Q4_K_XL via Strata).
+
+> Interpretation note: "8+ GPU" is read as *a single GPU with 8 GB+ VRAM*.
+> A multi-GPU rig section is at the bottom.
+
+## The measured local baseline
+
+| Metric | Measured value |
+|---|---|
+| Decode (generation) | **121.8 tok/s** avg |
+| Prefill (prompt processing) | up to 3,606 tok/s |
+| Power draw under load | ~450 W wall (RTX 3080 320 W TGP + system) |
+| Tokens per hour of continuous generation | 121.8 × 3600 ≈ **0.44 MTok/h** |
+
+**Energy cost per million output tokens** (at $0.30/kWh):
+
+```text
+0.45 kW × $0.30/kWh = $0.135 per hour
+$0.135 ÷ 0.44 MTok/h ≈ $0.31 per MTok   (electricity only)
+```
+
+**Fully amortized** — adding a $600 GPU over 4 years at 6 h/day of use
+($0.07/h): **≈ $0.46 per MTok**, all-in.
+
+Prefill is negligible: 1M prompt tokens ≈ 4.6 min of GPU ≈ $0.01–0.02.
+
+## Claude pricing (official, December 2026)
+
+### API — per million tokens
+
+| Model | Input | Output | vs. local (~$0.31–0.46) |
+|---|---|---|---|
+| Claude Fable 5.2 | $8 | $40 | ~100× more expensive |
+| Claude Opus 5.5 | $4 | $20 | ~50× more expensive |
+| Claude Sonnet 5.5 | $2 | $10 | ~25× more expensive |
+| Claude Haiku 5.5 (≤100K) | $0.10 | $0.50 | ~1.5× — still competitive |
+
+Batch API halves these; prompt-cache hits cost 0.05–0.1× input.
+
+### Subscriptions (flat rate)
+
+| Plan | Price | What you get |
+|---|---|---|
+| Pro | $20/mo ($17 annual) | Everyday work, Claude Code, limited usage |
+| Max | $100/mo | 5× Pro usage + $100/mo API credits |
+| Ultra | $200/mo | 10× Pro usage, no 5-hour limits |
+
+## How many tokens do you actually get? (subscription limits)
+
+**Anthropic does not publish a token cap for any subscription plan.** Officially
+(Dec 2026), limits work like this:
+
+| | Pro ($20) | Max ($100) | Ultra ($200) |
+|---|---|---|---|
+| 5-hour session limit | 1× | 5× Pro | **none** (verified accounts) |
+| Weekly limit (all models) | 1× | 5× Pro | 10× Pro |
+| Fable 5.2 access | usage credits only | up to 50% of weekly limit | up to 50% of weekly limit |
+| Context window per conversation | up to 1M | up to 1M | up to 1M |
+| Bonus monthly API credits | — | $100 | $200 |
+
+Usage is metered dynamically: "how fast you reach a limit depends on the model
+you use, how long your chats are, and how large your files are" (support docs).
+All surfaces (claude.ai, Claude Code, Desktop) share one budget. You can buy
+extra **usage credits** on any paid plan when you hit a limit.
+
+**Estimates** (clearly labeled — not official numbers):
+
+- The Max plan's $100/mo API credits alone are worth ~**10M Sonnet output
+  tokens** (or ~50M input tokens) at API rates — the subscription's chat/Claude
+  Code allowance is broadly in that class of value, spread over 5-hour buckets.
+- A typical agentic-coding turn (conversation + project context + prompt)
+  costs **2K–20K tokens** depending on session length. At that rate, even a
+  "1×" Pro weekly allowance is plausibly **low tens of millions of tokens per
+  week** — heavy daily agent users report hitting 5-hour caps within 1–3 hours
+  of continuous Claude Code work.
+- The practical ceiling is the **5-hour reset**, not a monthly token budget:
+  you get a burst, then wait. Ultra removes the 5-hour cap entirely.
+
+**Local comparison:** no caps of any kind. At the measured 121.8 tok/s, this
+rig generates **~0.44M tokens per hour, ~10.5M per day** at full tilt, 24/7 —
+roughly a Pro-scale allowance every day, forever, for electricity only. The
+only "limit" is your patience and the 131K context window (vs. Claude's 1M).
+
+## A realistic agentic-coding day
+
+Assume heavy use: **5M input + 0.5M output tokens per day** (typical of a
+full day of agent-driven coding with large contexts).
+
+| Option | Cost |
+|---|---|
+| Sonnet 5.5 API | 5×$2 + 0.5×$10 = **$15/day ≈ $450/mo** |
+| Opus 5.5 API | 5×$4 + 0.5×$20 = **$30/day ≈ $900/mo** |
+| Claude Max | **$100/mo** flat (usage-capped) |
+| **Local (this setup)** | ~1.5 h GPU time ≈ **$0.20–0.50/day**, no caps |
+
+**Break-even on the $600 GPU:**
+- vs. Sonnet API at this usage: **~40 days**
+- vs. Claude Max: **~6 months**
+- After that, local inference is effectively free (electricity only).
+
+## VRAM tiers — what runs where
+
+| VRAM | What fits |
+|---|---|
+| 8 GB | Smaller quants of 30B-class MoE, or 7–14B dense models |
+| **12 GB** | **This setup** — 35B MoE Q4_K_XL, 9.7 GB resident, 131K ctx |
+| 16–24 GB | Higher quants, longer context, vision + bigger KV resident |
+| 2×24 GB+ | 70B-class dense or larger MoE at good quants |
+
+## Multi-GPU rigs (if you meant 8+ GPUs)
+
+The Strata engine used here is **single-GPU**. An 8-GPU box changes the math
+differently: it's a throughput/serving play (many concurrent users, or
+70B–400B+ models), not a per-token cost play for one developer. At ~$1–2k per
+used GPU, an 8-GPU rig costs $8–16k — that's years of Claude Max. For a
+single developer, one 12 GB card + a 35B MoE is the sweet spot; the rig only
+pays off if you're serving many people or need frontier-scale models locally.
+
+## Norway: Claude subscription vs. local with Norwegian power prices
+
+Norway has some of the cheapest power in Europe — but it's **spot-based and
+seasonal**, so the answer depends on which price area and which month.
+
+**Actual 2026 Nord Pool spot prices** (elspot.nu, øre/kWh, excl. VAT/grid/tax):
+
+| | NO1 Oslo | NO2 Kristiansand | NO3 Trondheim | NO4 Tromsø | NO5 Bergen |
+|---|---|---|---|---|---|
+| Dec 2026 (this month) | 248 | 260 | 145 | **25** | 249 |
+| 2026 yearly average | 137 | 142 | 102 | **37** | 136 |
+
+2026 extremes: high 406 øre (Dec 4, NO2), low **−4 øre** (Apr 12, NO4) —
+spring afternoons in the north occasionally pay you to consume power.
+
+**All-in estimate** = spot × 1.25 (VAT) + ~40 øre (grid fee + consumption tax):
+- Dec, NO1/NO2/NO5: **~3.50 NOK/kWh** (~$0.35)
+- 2026 avg, NO1: ~2.11 NOK/kWh (~$0.21)
+- Dec, NO4: **~0.71 NOK/kWh** (~$0.07) · 2026 avg NO4: ~0.86 NOK/kWh
+
+**Local energy demand (measured):** 121.8 tok/s at ~450 W → **~1.03 kWh per
+million output tokens**. At USD/NOK 9.95:
+
+| Scenario | All-in price | Cost per 1M output tokens |
+|---|---|---|
+| Dec 2026, NO1/2/5 (peak) | 3.50 NOK/kWh | **~3.6 NOK ($0.36)** |
+| 2026 avg, NO1 | 2.11 NOK/kWh | ~2.2 NOK ($0.22) |
+| Dec 2026, NO4 | 0.71 NOK/kWh | **~0.7 NOK ($0.07)** |
+| Claude Sonnet 5.5 API | — | 100 NOK ($10) |
+| Claude Fable 5.2 API | — | 400 NOK ($40) |
+
+**Monthly electricity bill by usage** (GPU load hours, 0.45 kW):
+
+| Usage | Dec NO1 | Avg NO1 | Dec NO4 | Claude Pro | Claude Max |
+|---|---|---|---|---|---|
+| 1 h/day | 47 NOK | 28 NOK | 10 NOK | 199 NOK | 995 NOK |
+| 4 h/day | 189 NOK | 114 NOK | 38 NOK | 199 NOK | 995 NOK |
+| 8 h/day | 378 NOK | 228 NOK | 77 NOK | 199 NOK | 995 NOK |
+
+### Verdict: feasible?
+
+**Yes — on pure cost, local wins everywhere in Norway.** Even in the most
+expensive case (December, Oslo, GPU flat-out 8 h/day ≈ 378 NOK/mo), you pay
+**less than half** of Claude Pro (199 NOK) only at ~4 h/day; at 8 h/day you
+still pay ~38% of Max (995 NOK). In NO4/Tromsø or on the 2026 average, local
+inference costs **pocket change** (10–80 NOK/mo) regardless of usage.
+
+- **Break-even on the ~6,000 NOK GPU:** vs. Claude Max ≈ 6 months; vs. Pro ≈
+  30 months; vs. Sonnet API at heavy agentic use ≈ 2 weeks.
+- **Norwegian superpower — spot volatility:** with a spotpris-avtale (hourly
+  spot contract), heavy/batch work (prefill-heavy jobs, overnight agent runs)
+  can be scheduled into cheap hours. Spring in NO4 has seen *negative* prices;
+  December peaks hit 400+ øre. Shifting 30% of load to off-peak hours cuts the
+  bill further.
+- **The catch is quality, not cost:** Claude Fable/Opus 5.x still beat a local
+  35B MoE at Q4 on hard reasoning and long-horizon agentic work. The
+  subscription buys frontier capability + zero maintenance; local buys
+  privacy, no caps, offline use, and a ~zero marginal cost.
+- **Rational setup for Norway:** local Qwen4-35B for everyday coding and
+  overnight/batch jobs (cheap power, no limits), Claude Pro/Max only for the
+  hard frontier tasks — or skip the subscription entirely if the local model
+  covers 90% of your work.
+
+*Spot data: elspot.nu (Nord Pool, 2026). FX: 1 USD = 9.95 NOK (Dec 4, 2026).
+All-in prices are estimates — actual grid fees vary by network company.*
+
+## US & UK: the same math with local prices
+
+Average residential electricity prices (Dec 2026):
+
+| Country | Price | Source | All-in $/kWh |
+|---|---|---|---|
+| 🇺🇸 US (national avg) | 18.17¢/kWh | EIA Nov 2026 STEO (2026 projection) | $0.18 |
+| 🇺🇸 US range | 7.9¢ (North Dakota) – 38¢ (Hawaii) | EIA by state | $0.08 – $0.39 |
+| 🇬🇧 UK (Ofgem cap, Oct–Dec 2026) | 26.32p/kWh + 54.83p/day standing charge | Ofgem price cap | ~$0.34 |
+| 🇳🇴 Norway, Dec NO1 (for reference) | ~3.50 NOK/kWh all-in | elspot.nu estimate | ~$0.35 |
+
+FX: 1 GBP = 1.295 USD (Dec 4, 2026). At the measured **1.03 kWh per million
+output tokens**:
+
+| Region | Cost per 1M output tokens | vs. Sonnet 5.5 API ($10) | vs. Fable 5.2 API ($40) |
+|---|---|---|---|
+| US national avg | **~$0.19** | 53× cheaper | 214× cheaper |
+| US cheapest state (ND) | ~$0.08 | 123× cheaper | 490× cheaper |
+| US most expensive (HI) | ~$0.39 | 26× cheaper | 102× cheaper |
+| UK (cap rate) | **~$0.35** (£0.27) | 28× cheaper | 114× cheaper |
+| Norway Dec, Oslo | ~$0.36 | 28× cheaper | 111× cheaper |
+
+**Monthly electricity for a 4 h/day GPU habit** (54 kWh/mo):
+US avg **~$10** · UK **~£14 ($18)** · Norway Dec Oslo ~189 NOK ($19) —
+all trivial next to Claude Pro ($20) or Max ($100) per month.
+
+Notes:
+- The UK standing charge (54.83p/day ≈ £16.45/mo) is paid regardless of usage,
+  so it's not a marginal cost of local inference — but it does mean UK baseload
+  is pricier than the unit rate suggests.
+- US prices vary 4.8× by state; the national average is the fair comparison.
+- Even at Hawaii prices, local inference is ~26× cheaper than Sonnet API per
+  output token. **Geography barely matters — local wins in every rich country.**
+
+## The honest part
+
+- **Claude's frontier models (Fable/Opus 5.x) are better** than a local 35B
+  MoE at Q4 on hard reasoning, long-horizon agentic work, and tool use. If
+  output quality is everything and budget is not, the API wins.
+- **Local wins on**: privacy (loopback-only, nothing leaves the machine),
+  zero marginal cost, no rate limits, 24/7 availability, offline use, and
+  unlimited context experiments.
+- **The pragmatic mix** many developers land on: local model for everyday
+  coding/chatter (this setup), frontier API for the hard 10%.
+
+*Prices checked December 7, 2026 against platform.claude.com/docs and
+claude.com/pricing. Electricity rate assumed $0.30/kWh — adjust for your
+region; at $0.15/kWh the local numbers halve, at $0.45/kWh they rise ~50%.*
