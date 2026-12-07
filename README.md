@@ -92,7 +92,7 @@ Engine flags of note:
 ```bash
 python scripts/strata_bench.py                      # warmup + decode ×3 + prefill ×4 + concurrency ×4
 uv run --with matplotlib python scripts/chart.py    # renders the dashboard PNG
-uv run --with matplotlib --with numpy python scripts/extra_charts.py  # latency, VRAM, disk, GPU-tier charts
+uv run --with matplotlib --with numpy python scripts/extra_charts.py  # latency, VRAM, disk, GPU-tier, US/UK-subscription charts
 python scripts/disk_bench.py C: F:                  # unbuffered NVMe test (drives as args)
 ```
 

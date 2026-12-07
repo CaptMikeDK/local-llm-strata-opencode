@@ -283,17 +283,54 @@ output tokens**:
 | UK (cap rate) | **~$0.35** (£0.27) | 28× cheaper | 114× cheaper |
 | Norway Dec, Oslo | ~$0.36 | 28× cheaper | 111× cheaper |
 
-**Monthly electricity for a 4 h/day GPU habit** (54 kWh/mo):
-US avg **~$10** · UK **~£14 ($18)** · Norway Dec Oslo ~189 NOK ($19) —
-all trivial next to Claude Pro ($20) or Max ($100) per month.
+### The electricity bill vs. Claude subscriptions
 
-Notes:
-- The UK standing charge (54.83p/day ≈ £16.45/mo) is paid regardless of usage,
-  so it's not a marginal cost of local inference — but it does mean UK baseload
-  is pricier than the unit rate suggests.
-- US prices vary 4.8× by state; the national average is the fair comparison.
-- Even at Hawaii prices, local inference is ~26× cheaper than Sonnet API per
-  output token. **Geography barely matters — local wins in every rich country.**
+Same measured basis as the Norway section: **0.45 kW under load** (121.8 tok/s
+at ~450 W at the wall). Monthly bill at US and UK prices, next to what the
+same money buys on Anthropic's plans:
+
+| GPU usage | Energy/mo | US avg ($0.18/kWh) | UK (~$0.34/kWh) | vs. Pro ($20)¹ | vs. Max ($100)¹ | vs. Ultra ($200)¹ |
+|---|---|---|---|---|---|---|
+| 1 h/day | 13.5 kWh | **$2.43** | **$4.59 (£3.54)** | 12% of Pro | 2% of Max | 1% of Ultra |
+| 4 h/day | 54 kWh | **$9.72** | **$18.36 (£14.18)** | 49% of Pro | 10% of Max | 5% of Ultra |
+| 8 h/day | 108 kWh | **$19.44** | **$36.72 (£28.36)** | ≈ Pro | 19% of Max | 10% of Ultra |
+| 16 h/day | 216 kWh | **$38.88** | **$73.44 (£56.71)** | 1.9× Pro | 39% of Max | 19% of Ultra |
+| 24 h/day (24/7) | 324 kWh | **$58.32** | **$110.16 (£85.07)** | 2.9× Pro | 58% of Max | 29% of Ultra |
+
+¹ Ratio columns use the US average rate. UK ratios run ~1.9× higher — e.g. UK
+24/7 = 110% of Max but only 55% of Ultra.
+
+**Break-even — the daily GPU hours where local electricity equals each plan:**
+
+| Plan | US avg | UK |
+|---|---|---|
+| Pro ($20/mo) | ~8.2 h/day | ~4.4 h/day |
+| Max ($100/mo) | ~41 h/day — *never* (a day has 24 h) | ~21.8 h/day |
+| Ultra ($200/mo) | never possible | never possible (~43.6 h/day needed) |
+
+**Or read it the other way — how much local GPU one month of subscription
+buys:** Pro = 247 GPU-hours in the US (8.2 h every day for a month) but only
+131 h in the UK (4.4 h/day) · Max = 1,235 h US / 654 h UK · Ultra = 2,469 h US
+/ 1,307 h UK.
+
+![Electricity vs. Claude subscriptions — US & UK](assets/usuk-subscriptions.png)
+
+Takeaways:
+
+- **US:** electricity is so cheap that 24/7 operation ($58/mo) still costs
+  less than Max. Only at ~8 h/day does the bill merely *match* Pro — and
+  unlike Pro, the local hours have no caps and no reset clock.
+- **UK:** the Ofgem-capped rate makes 4 h/day ≈ the price of Pro, and even
+  24/7 operation ($110/mo) only edges past Max — for *unlimited, uncapped*
+  tokens. The break-even against Max (~21.8 h/day) is reachable only by people
+  running agents around the clock.
+- **The subscription comparison flatters Claude on quality, not value:** Pro
+  and Max buy frontier models with hidden caps; the electricity column buys
+  unlimited tokens on a local 35B MoE. The honest framing (see the Pro
+  head-to-head above): local for volume, subscription for the hard 10%.
+- UK standing charge (54.83p/day ≈ £16.45/mo) is paid regardless of usage —
+  it's not a marginal cost of local inference, but it does raise UK baseload
+  above the unit rate.
 
 ## The honest part
 

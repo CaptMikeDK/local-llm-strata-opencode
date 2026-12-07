@@ -323,8 +323,118 @@ def gpu_tiers():
     print("saved:", out)
 
 
+# ------------------------------------------------------ US/UK vs subscriptions
+def usuk_subscriptions():
+    kw = 0.45  # measured under load (121.8 tok/s at ~450 W)
+    us_rate, uk_rate = 0.18, 0.34  # $/kWh all-in
+    hours = np.linspace(0, 24, 241)
+    # x = GPU hours/day, y = $ per MONTH → monthly cost = hours × 0.45 kW × 30 d × rate
+    us_cost = hours * kw * 30 * us_rate
+    uk_cost = hours * kw * 30 * uk_rate
+
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(13.5, 5.2), gridspec_kw={"width_ratios": [1.55, 1]})
+    fig.suptitle(
+        "Electricity vs. Claude subscriptions — US & UK",
+        color=TEXT,
+        fontsize=14.5,
+        fontweight="bold",
+        y=0.97,
+    )
+
+    # -- panel 1: monthly cost curves vs subscription price lines
+    ax1.plot(hours, us_cost, color=BLUE, linewidth=2.2, label="US avg ($0.18/kWh)")
+    ax1.plot(hours, uk_cost, color=ORANGE, linewidth=2.2, label="UK Ofgem cap (~$0.34/kWh)")
+    subs = [(20, "Pro $20/mo"), (100, "Max $100/mo"), (200, "Ultra $200/mo")]
+    for y, lbl in subs:
+        ax1.axhline(y, color=MUTED, linestyle="--", linewidth=1.3)
+        ax1.text(0.35, y + 4, lbl, color=MUTED, fontsize=9, fontweight="bold")
+    # break-even markers: x = hours/day where monthly cost equals the plan price.
+    # Text placed in clear space (above curves / right-aligned at edge), thin
+    # connector arrow back to the dot — avoids curve intersections and axis spill.
+    be = [
+        (20 / (kw * uk_rate * 30), 20, "UK breaks Pro\nat 4.4 h/day", ORANGE, (5.2, 50), "left"),
+        (20 / (kw * us_rate * 30), 20, "US breaks Pro\nat 8.2 h/day", BLUE, (9.8, 60), "left"),
+        (100 / (kw * uk_rate * 30), 100, "UK breaks Max\nat 21.8 h/day", ORANGE, (21.3, 112), "right"),
+    ]
+    for x, y, lbl, c, (tx, ty), ha in be:
+        ax1.plot([x], [y], "o", color=c, markersize=7, zorder=5)
+        ax1.annotate(
+            lbl,
+            (x, y),
+            xytext=(tx, ty),
+            textcoords="data",
+            ha=ha,
+            va="bottom",
+            color=c,
+            fontsize=8.8,
+            fontweight="bold",
+            linespacing=1.3,
+            arrowprops={"arrowstyle": "-", "color": c, "linewidth": 1.0, "alpha": 0.7, "shrinkA": 2, "shrinkB": 4},
+        )
+    ax1.set_xlim(0, 24)
+    ax1.set_ylim(0, 225)
+    ax1.set_xlabel("GPU load hours per day")
+    ax1.set_ylabel("$ per month")
+    ax1.set_title("Monthly electricity at each usage level", color=TEXT, fontsize=11.5, pad=8)
+    # legend below the axes — never covers curves, price lines, or labels
+    ax1.legend(
+        loc="upper center",
+        bbox_to_anchor=(0.5, -0.13),
+        ncol=2,
+        fontsize=9,
+        facecolor=PANEL,
+        edgecolor="#30363d",
+        labelcolor=TEXT,
+    )
+    style(ax1)
+
+    # -- panel 2: GPU-hours one month of subscription buys
+    plans = ["Pro\n$20/mo", "Max\n$100/mo", "Ultra\n$200/mo"]
+    us_h = [20 / (kw * us_rate), 100 / (kw * us_rate), 200 / (kw * us_rate)]
+    uk_h = [20 / (kw * uk_rate), 100 / (kw * uk_rate), 200 / (kw * uk_rate)]
+    x = np.arange(3)
+    w = 0.34
+    b1 = ax2.bar(x - w / 2, us_h, w, color=BLUE, label="US avg")
+    b2 = ax2.bar(x + w / 2, uk_h, w, color=ORANGE, label="UK")
+    for bars in (b1, b2):
+        for b in bars:
+            ax2.text(
+                b.get_x() + b.get_width() / 2,
+                b.get_height() + 45,
+                f"{b.get_height():,.0f} h",
+                ha="center",
+                fontsize=9,
+                color=TEXT,
+                fontweight="bold",
+            )
+    ax2.set_xticks(x)
+    ax2.set_xticklabels(plans, fontsize=9.5)
+    ax2.set_ylabel("GPU hours per month")
+    ax2.set_ylim(0, 2900)
+    ax2.set_title("What one subscription month buys in GPU time", color=TEXT, fontsize=11.5, pad=8)
+    ax2.legend(fontsize=9, facecolor=PANEL, edgecolor="#30363d", labelcolor=TEXT)
+    style(ax2)
+
+    fig.text(
+        0.5,
+        0.015,
+        "Measured 0.45 kW under load · US: EIA Nov 2026 average 18.17¢/kWh · UK: Ofgem cap Oct–Dec 2026, ~$0.34/kWh all-in (FX 1.295 USD/GBP).\n"
+        "Subscriptions carry hidden 5-hour/weekly caps; the electricity column buys unlimited tokens on a local 35B MoE — quality differs (see head-to-head above).",
+        ha="center",
+        fontsize=8.3,
+        color=MUTED,
+        linespacing=1.6,
+    )
+    fig.tight_layout(rect=[0, 0.09, 1, 0.92])
+    out = ASSETS / "usuk-subscriptions.png"
+    fig.savefig(out, dpi=130, facecolor=BG)
+    plt.close(fig)
+    print("saved:", out)
+
+
 if __name__ == "__main__":
     latency_anatomy()
     vram_budget()
     disk_bench()
     gpu_tiers()
+    usuk_subscriptions()
