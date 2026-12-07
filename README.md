@@ -24,10 +24,16 @@ loopback only.
 With Strata installed and an NVIDIA GPU with 8 GB+ VRAM:
 
 ```powershell
+python scripts/setup_gpu.py     # 0. detect YOUR card -> right model + flags
 npm install -g @opencode/cli   # 1. the agent client
 strata launch                  # 2. guided: pick the model → tune → serve
 strata connect opencode        # 3. wire OpenCode to the local engine
 ```
+
+`setup_gpu.py` reads your GPU with `nvidia-smi` and tells you exactly which model
+pack and engine flags to use — whether you're on a **3080 12 GB** (the measured
+setup here), a **3060 12 GB**, or an **8 GB** card that needs RAM spill. Add
+`--launch` to jump straight into Strata's guided flow.
 
 Open OpenCode in any project, pick the `strata` model. Done — no cloud account,
 no API keys to manage, nothing leaves the machine.

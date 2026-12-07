@@ -156,6 +156,32 @@ full day of agent-driven coding with large contexts).
 | 16–24 GB | Higher quants, longer context, vision + bigger KV resident |
 | 2×24 GB+ | 70B-class dense or larger MoE at good quants |
 
+### All GPU scenarios at a glance
+
+Every card this repo speaks to, side by side — **measured** numbers are real
+benchmarks, **estimated** ones are spec extrapolations (see the caveats below).
+Run `python scripts/setup_gpu.py` to auto-detect your card and get the exact
+pack + flags.
+
+| Card | VRAM | Model | Decode | Prefill | Power (TGP) | Status |
+|---|---|---|---|---|---|---|
+| **RTX 3080 12 GB** | 12 GB | Qwen4-35B-A3B Q4_K_XL | **121.8 tok/s** | 3,606 tok/s | 320 W | ✅ measured |
+| RTX 3060 12 GB | 12 GB | Qwen4-35B-A3B Q4_K_XL (tight) | ~50–60 tok/s | ~1,400–1,500 tok/s | 170 W | 🔶 estimated |
+| RTX 3060 8 GB | 8 GB | smaller quant / RAM spill | ~20–40 tok/s | ~800–1,200 tok/s | 170 W | 🔶 estimated |
+| RTX 3060 Ti 8 GB | 8 GB | 35B w/ RAM spill *(or 180B offload)* | ~25–45 tok/s *(180B: 52–82)* | ~900–1,300 tok/s | 170 W | 🔶 est. / ✅ 180B measured |
+
+**Which one should you install?**
+
+- **3080 12 GB** → the pack this repo benchmarks. `python scripts/setup_gpu.py`
+  prints the exact flags; then `strata launch` → pick `qwen4-35b-a3b-ud-q4_k_xl`.
+- **3060 12 GB** → same pack, but drop `--kv-resident` to 8192 and keep context
+  moderate. Still a very usable daily driver at ~half the speed on ~half the power.
+- **3060 / 3060 Ti 8 GB** → the Q4_K_XL pack does **not** fit. Use a smaller
+  quant, or let Strata spill MoE experts to system RAM. The RAM-offload path is
+  proven: the same stack runs a **180B** MoE on a 3060 Ti 8 GB at 52–82 tok/s
+  (measured — see [strata-flash-next-egpu](https://github.com/emoubarak/strata-flash-next-egpu)
+  and the section below).
+
 ### RTX 3060 (8 or 12 GB) — estimated tokens
 
 **Not measured** — extrapolated from the measured 3080 run using spec ratios:
