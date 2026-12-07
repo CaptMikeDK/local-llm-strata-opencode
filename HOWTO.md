@@ -5,13 +5,18 @@ Everything runs on your machine — the inference server binds to `127.0.0.1` on
 
 ## ⚡ Easy mode — three commands
 
-If Strata is installed and you have an NVIDIA GPU with 8 GB+ VRAM:
+If Strata is installed and you have **any NVIDIA GPU** (8 GB+ VRAM):
 
 ```powershell
+python scripts/setup_gpu.py     # 0. detect YOUR card -> right model + flags
 npm install -g @opencode/cli   # 1. install the agent client
 strata launch                  # 2. guided flow: pick model → tune → serve
 strata connect opencode        # 3. wire OpenCode to the local engine
 ```
+
+`setup_gpu.py` works on any NVIDIA card — exact profiles for the 3080 12 GB,
+3060 12 GB, 3060 Ti 8 GB, 3060 8 GB, and 3050 8 GB; every other card gets a
+VRAM-tier recommendation (see "What fits where" below).
 
 Then open OpenCode in any project and select the `strata` model. That's the
 whole setup. Everything below is the long way round — for when you want to

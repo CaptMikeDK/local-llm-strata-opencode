@@ -19,9 +19,16 @@ loopback only.
 | Model in VRAM | 9.7 / 12 GB — with a **131K-token context** |
 | Disk reads | ~6 GB/s NVMe → the ~10 GB resident slice loads in **~2 s** |
 
-## ⚡ Easy install — three commands
+## ⚡ Easy install — any NVIDIA GPU, three commands
 
-With Strata installed and an NVIDIA GPU with 8 GB+ VRAM:
+Works on **any NVIDIA GPU** — `setup_gpu.py` reads your card with `nvidia-smi`
+and hands you the exact model pack + engine flags for it:
+
+| Your VRAM | Examples | What runs | Expected speed |
+|---|---|---|---|
+| **12 GB+** | 3080, 3060 12, 4070, 5070 | Qwen4-35B-A3B Q4_K_XL — the pack this repo benchmarks | 3080: **121.8 tok/s** ✅ measured |
+| **8 GB** | 3060 8, 3060 Ti, 3050 8, 4060 | smaller quant / MoE experts spill to system RAM | ~15–45 tok/s 🔶 est. |
+| **<8 GB** | 3050 6 GB, older cards | 7–9B dense Q4 | — |
 
 ```powershell
 python scripts/setup_gpu.py     # 0. detect YOUR card -> right model + flags
@@ -30,10 +37,10 @@ strata launch                  # 2. guided: pick the model → tune → serve
 strata connect opencode        # 3. wire OpenCode to the local engine
 ```
 
-`setup_gpu.py` reads your GPU with `nvidia-smi` and tells you exactly which model
-pack and engine flags to use — whether you're on a **3080 12 GB** (the measured
-setup here), a **3060 12 GB**, or an **8 GB** card that needs RAM spill. Add
-`--launch` to jump straight into Strata's guided flow.
+Exact profiles ship for the **3080 12 GB** (measured), **3060 12 GB**, **3060 Ti
+8 GB**, **3060 8 GB**, and **3050 8 GB**; any other NVIDIA card falls back to a
+VRAM-tier recommendation. Add `--launch` to jump straight into Strata's guided
+flow.
 
 Open OpenCode in any project, pick the `strata` model. Done — no cloud account,
 no API keys to manage, nothing leaves the machine.
