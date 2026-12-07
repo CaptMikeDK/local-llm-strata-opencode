@@ -447,7 +447,7 @@
     {
       "type": "barchart",
       "title": "Hybrid workflow — Claude subscription first, local LLM for overflow",
-      "description": "Monthly cost by output-token usage: use the Claude Max subscription's allowance first (community estimate ~10M tokens/mo — Anthropic publishes no cap), then run the overflow on the local rig at Norway power cost (~$0.25/MTok) instead of buying API credits ($10/MTok — ~40x cheaper). 'Local only' skips the subscription entirely. See COST-COMPARE.md.",
+      "description": "Monthly cost by output-token usage: use the Claude Max subscription's allowance first (community estimate ~10M tokens/mo — Anthropic publishes no cap), then run the overflow on the local rig at Norway power cost (~$0.24/MTok) instead of buying API credits ($10/MTok — ~40x cheaper). 'Local only' skips the subscription entirely. See COST-COMPARE.md.",
       "id": 16,
       "gridPos": { "h": 8, "w": 24, "x": 0, "y": 27 },
       "datasource": { "type": "yesoreyeram-infinity-datasource", "uid": "${DS_INFINITY}" },

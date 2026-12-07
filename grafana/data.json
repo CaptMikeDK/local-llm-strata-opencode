@@ -4,13 +4,13 @@
     "model": "Qwen4-35B-A3B UD-Q4_K_XL via Strata",
     "generated_by": "build_data.py",
     "note": "Power figures are rated values (TGP/PPT), not measured. See README.",
-    "decode_tps": 121.8,
-    "prefill_tps": 3606.0,
-    "ttft_short_s": 0.47,
-    "spec_accept_rate": 0.72,
+    "decode_tps": 124.5,
+    "prefill_tps": 3644.0,
+    "ttft_short_s": 0.46,
+    "spec_accept_rate": 0.76,
     "wall_w": 509,
-    "kwh_per_mtok": 1.16,
-    "tokens_per_day_m": 10.5,
+    "kwh_per_mtok": 1.14,
+    "tokens_per_day_m": 10.8,
     "claude_pro_usd": 20,
     "claude_max_usd": 100,
     "claude_ultra_usd": 200,
@@ -19,19 +19,19 @@
   "stats": [
     {
       "label": "Decode",
-      "value": 121.8,
+      "value": 124.5,
       "unit": "tok/s",
       "color": "green"
     },
     {
       "label": "Prefill",
-      "value": 3606.0,
+      "value": 3644.0,
       "unit": "tok/s",
       "color": "blue"
     },
     {
       "label": "TTFT (short)",
-      "value": 0.47,
+      "value": 0.46,
       "unit": "s",
       "color": "blue"
     },
@@ -43,13 +43,13 @@
     },
     {
       "label": "kWh / 1M tokens",
-      "value": 1.16,
+      "value": 1.14,
       "unit": "",
       "color": "orange"
     },
     {
       "label": "Tokens / day (24h)",
-      "value": 10500000,
+      "value": 10800000,
       "unit": "",
       "color": "green"
     }
@@ -57,17 +57,17 @@
   "speed": [
     {
       "metric": "Decode",
-      "value": 121.8,
+      "value": 124.5,
       "unit": "tok/s"
     },
     {
       "metric": "Prefill",
-      "value": 3606.0,
+      "value": 3644.0,
       "unit": "tok/s"
     },
     {
       "metric": "Spec-accept",
-      "value": 72,
+      "value": 76,
       "unit": "%"
     },
     {
@@ -101,15 +101,15 @@
     },
     {
       "option": "UK local",
-      "usd": 0.36
+      "usd": 0.35
     },
     {
       "option": "Norway NO1",
-      "usd": 0.25
+      "usd": 0.24
     },
     {
       "option": "US avg",
-      "usd": 0.2
+      "usd": 0.19
     }
   ],
   "monthly": [
@@ -172,38 +172,38 @@
       "usage": "5M",
       "hybrid_cost": 100.0,
       "api_cost": 100.0,
-      "local_cost": 1.25
+      "local_cost": 1.2
     },
     {
       "usage": "20M",
-      "hybrid_cost": 102.5,
+      "hybrid_cost": 102.4,
       "api_cost": 200,
-      "local_cost": 5.0
+      "local_cost": 4.8
     },
     {
       "usage": "50M",
-      "hybrid_cost": 110.0,
+      "hybrid_cost": 109.6,
       "api_cost": 500,
-      "local_cost": 12.5
+      "local_cost": 12.0
     },
     {
       "usage": "100M",
-      "hybrid_cost": 122.5,
+      "hybrid_cost": 121.6,
       "api_cost": 1000,
-      "local_cost": 25.0
+      "local_cost": 24.0
     },
     {
       "usage": "300M",
-      "hybrid_cost": 172.5,
+      "hybrid_cost": 169.6,
       "api_cost": 3000,
-      "local_cost": 75.0
+      "local_cost": 72.0
     }
   ],
   "gpu_compare": [
     {
       "card": "RTX 3080 12 GB",
-      "decode_tps": 121.8,
-      "prefill_tps": 3606,
+      "decode_tps": 124.5,
+      "prefill_tps": 3644,
       "tgp_w": 320,
       "bandwidth_gbs": 912,
       "status": "measured",
@@ -249,21 +249,21 @@
   "gpu_diff_decode": [
     {
       "metric": "Decode (tok/s)",
-      "RTX 3080 12 GB": 121.8,
+      "RTX 3080 12 GB": 124.5,
       "RTX 3060 8 GB": 30
     }
   ],
   "gpu_diff_prefill": [
     {
       "metric": "Prefill (tok/s)",
-      "RTX 3080 12 GB": 3606,
+      "RTX 3080 12 GB": 3644,
       "RTX 3060 8 GB": 1000
     }
   ],
   "cost_compare": [
     {
       "category": "Cost / 1M output tokens",
-      "Local (this rig)": 0.25,
+      "Local (this rig)": 0.24,
       "Sonnet API ($10/MTok)": 10
     }
   ]

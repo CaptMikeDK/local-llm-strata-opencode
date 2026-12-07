@@ -23,7 +23,7 @@ from pathlib import Path
 RUN_ID = uuid.uuid4().hex[:8]  # keeps every prompt unique so the engine's conversation cache cannot skew results
 
 HERE = Path(__file__).parent
-CONFIG = Path.home() / ".strata/data/native-instances/b5c5ef23-eb2c-4901-9940-2997fe4cf71b.json"
+INSTANCES_DIR = Path.home() / ".strata/data/native-instances"
 HOST, PORT = "127.0.0.1", 18500
 MODEL = "qwen4-35b-a3b-ud-q4_k_xl"
 
@@ -149,8 +149,16 @@ def gpu_snapshot() -> dict:
         return {"error": str(exc)}
 
 
+def find_instance_config() -> Path:
+    """Newest native-instance config (the instance id changes on reinstall)."""
+    configs = sorted(INSTANCES_DIR.glob("*.json"), key=lambda p: p.stat().st_mtime, reverse=True)
+    if not configs:
+        raise FileNotFoundError(f"no Strata instance configs in {INSTANCES_DIR}")
+    return configs[0]
+
+
 def main() -> None:
-    key = json.loads(CONFIG.read_text())["api_key"]
+    key = json.loads(find_instance_config().read_text())["api_key"]
     results: dict = {"gpu_after_load": gpu_snapshot(), "phases": {}}
 
     # health
