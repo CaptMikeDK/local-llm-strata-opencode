@@ -1,0 +1,150 @@
+{
+  "meta": {
+    "rig": "RTX 3080 12 GB + Ryzen 7 9700X",
+    "model": "Qwen4-35B-A3B UD-Q4_K_XL via Strata",
+    "generated_by": "build_data.py",
+    "note": "Power figures are rated values (TGP/PPT), not measured. See README.",
+    "decode_tps": 121.8,
+    "prefill_tps": 3606.0,
+    "ttft_short_s": 0.47,
+    "spec_accept_rate": 0.72,
+    "wall_w": 509,
+    "kwh_per_mtok": 1.16,
+    "tokens_per_day_m": 10.5,
+    "claude_pro_usd": 20,
+    "sonnet_api_usd_mtok": 10
+  },
+  "stats": [
+    {
+      "label": "Decode",
+      "value": 121.8,
+      "unit": "tok/s",
+      "color": "green"
+    },
+    {
+      "label": "Prefill",
+      "value": 3606.0,
+      "unit": "tok/s",
+      "color": "blue"
+    },
+    {
+      "label": "TTFT (short)",
+      "value": 0.47,
+      "unit": "s",
+      "color": "blue"
+    },
+    {
+      "label": "Wall power",
+      "value": 509,
+      "unit": "W",
+      "color": "orange"
+    },
+    {
+      "label": "kWh / 1M tokens",
+      "value": 1.16,
+      "unit": "",
+      "color": "orange"
+    },
+    {
+      "label": "Tokens / day (24h)",
+      "value": 10500000,
+      "unit": "",
+      "color": "green"
+    }
+  ],
+  "speed": [
+    {
+      "metric": "Decode",
+      "value": 121.8,
+      "unit": "tok/s"
+    },
+    {
+      "metric": "Prefill",
+      "value": 3606.0,
+      "unit": "tok/s"
+    },
+    {
+      "metric": "Spec-accept",
+      "value": 72,
+      "unit": "%"
+    },
+    {
+      "metric": "Context",
+      "value": 131,
+      "unit": "K"
+    }
+  ],
+  "power": [
+    {
+      "component": "GPU RTX 3080",
+      "watts": 320
+    },
+    {
+      "component": "CPU Ryzen 7 9700X",
+      "watts": 88
+    },
+    {
+      "component": "Board / RAM / SSD / fans",
+      "watts": 40
+    },
+    {
+      "component": "PSU loss (~12%)",
+      "watts": 61
+    }
+  ],
+  "cost_per_mtok": [
+    {
+      "option": "Sonnet API",
+      "usd": 10
+    },
+    {
+      "option": "UK local",
+      "usd": 0.36
+    },
+    {
+      "option": "Norway NO1",
+      "usd": 0.25
+    },
+    {
+      "option": "US avg",
+      "usd": 0.2
+    }
+  ],
+  "monthly": [
+    {
+      "usage": "1 h/day",
+      "Norway": 3.2,
+      "UK": 4.7,
+      "US": 2.6,
+      "ClaudePro": 20
+    },
+    {
+      "usage": "4 h/day",
+      "Norway": 13.0,
+      "UK": 18.9,
+      "US": 10.4,
+      "ClaudePro": 20
+    },
+    {
+      "usage": "8 h/day",
+      "Norway": 25.9,
+      "UK": 37.9,
+      "US": 20.8,
+      "ClaudePro": 20
+    }
+  ],
+  "breakeven": [
+    {
+      "item": "GPU payback vs Claude Pro",
+      "value": "~30 months"
+    },
+    {
+      "item": "vs Sonnet API (heavy use)",
+      "value": "~2 weeks"
+    },
+    {
+      "item": "Caps",
+      "value": "None \u2014 only limit: 131K context"
+    }
+  ]
+}
