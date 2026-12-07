@@ -114,6 +114,30 @@ PROFILES = [
         "note": "Use a smaller quant or let Strata spill MoE experts to system RAM. "
         "Decode lands anywhere in ~20-40 tok/s depending on RAM speed.",
     },
+    {
+        "match": ("3050", 8),
+        "card": "RTX 3050 8 GB",
+        "status": "estimated",
+        "pack": "smaller quant / compact pack (Q4_K_XL does not fit)",
+        "decode": "~15-35 tok/s",
+        "prefill": "~600-900 tok/s",
+        "ttft": "~1.5 s short / ~7 s @6.9K",
+        "vram": "8 GB — experts spill to system RAM",
+        "power": "130 W TGP",
+        "flags": [
+            "--max-context 32768",
+            "--kv int8",
+            "--kv-resident 4096",
+            "--prefill 2048",
+            "--expert-cache auto",
+            "--spec 3 --spec-min-p 0.5",
+            "--vram-reserve-mib 1536",
+        ],
+        "note": "A step below the 3060 8 GB (224 GB/s vs 240, 2,560 vs 3,584 cores). "
+        "Q4_K_XL does NOT fit — use a smaller quant or spill experts to RAM. Fine for "
+        "chat and light coding; not for heavy agentic runs. The 6 GB 3050 (168 GB/s, "
+        "70 W) is weaker still — drop to a 7-9B dense model instead.",
+    },
 ]
 
 # Generic fallbacks by VRAM bucket when the exact card isn't in the table.

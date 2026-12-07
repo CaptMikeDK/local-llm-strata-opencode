@@ -165,10 +165,11 @@ pack + flags.
 
 | Card | VRAM | Model | Decode | Prefill | Power (TGP) | Status |
 |---|---|---|---|---|---|---|
-| **RTX 3080 12 GB** | 12 GB | Qwen4-35B-A3B Q4_K_XL | **121.8 tok/s** | 3,606 tok/s | 320 W | ✅ measured |
+| **RTX 3080 12 GB** *(default)* | 12 GB | Qwen4-35B-A3B Q4_K_XL | **121.8 tok/s** | 3,606 tok/s | 320 W | ✅ measured |
 | RTX 3060 12 GB | 12 GB | Qwen4-35B-A3B Q4_K_XL (tight) | ~50–60 tok/s | ~1,400–1,500 tok/s | 170 W | 🔶 estimated |
-| RTX 3060 8 GB | 8 GB | smaller quant / RAM spill | ~20–40 tok/s | ~800–1,200 tok/s | 170 W | 🔶 estimated |
 | RTX 3060 Ti 8 GB | 8 GB | 35B w/ RAM spill *(or 180B offload)* | ~25–45 tok/s *(180B: 52–82)* | ~900–1,300 tok/s | 170 W | 🔶 est. / ✅ 180B measured |
+| RTX 3060 8 GB | 8 GB | smaller quant / RAM spill | ~20–40 tok/s | ~800–1,200 tok/s | 170 W | 🔶 estimated |
+| RTX 3050 8 GB | 8 GB | smaller quant / RAM spill | ~15–35 tok/s | ~600–900 tok/s | 130 W | 🔶 estimated |
 
 **Which one should you install?**
 
@@ -181,6 +182,10 @@ pack + flags.
   proven: the same stack runs a **180B** MoE on a 3060 Ti 8 GB at 52–82 tok/s
   (measured — see [strata-flash-next-egpu](https://github.com/emoubarak/strata-flash-next-egpu)
   and the section below).
+- **3050 8 GB** → same 8 GB story as the 3060 8 GB but a step slower (224 GB/s
+  vs 240, 2,560 vs 3,584 cores): expect ~15–35 tok/s with expert spill to RAM.
+  Fine for chat and light coding; not the card for heavy agentic runs. The 6 GB
+  3050 (168 GB/s, 70 W) is weaker still — drop to a 7–9B dense model instead.
 
 ### RTX 3060 (8 or 12 GB) — estimated tokens
 
