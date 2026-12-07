@@ -35,6 +35,15 @@
     "sonnet_api_usd_mtok": 10,
     "sonnet_note": "Claude Sonnet 5.5 API output price per 1M tokens"
   },
+  "hybrid": {
+    "_comment": "Claude-subscription-first, local-LLM-overflow workflow. Anthropic publishes NO token caps; the per-plan allowances below are COMMUNITY ESTIMATES from COST-COMPARE.md (Max anchored to its $100/mo API credits ~ 10M Sonnet output tokens). The headline — local overflow ~40x cheaper than API credits — does not depend on these estimates.",
+    "max_allowance_mtok_month": 10,
+    "max_allowance_note": "Community estimate: Max $100/mo API credits ~ 10M Sonnet output tokens; chat allowance broadly in that class (COST-COMPARE.md). Anthropic publishes no cap.",
+    "overflow_usd_mtok": 10,
+    "overflow_note": "Cost per 1M overflow tokens via Claude usage credits (Sonnet API rate).",
+    "usage_scenarios_mtok_month": [5, 20, 50, 100, 300],
+    "usage_note": "Monthly output-token scenarios. A realistic heavy agentic day is ~0.5M output tokens (COST-COMPARE.md) ~ 15M/mo; heavier agent months reach 100-300M."
+  },
   "gpu_compare": {
     "_comment": "3080 12 GB is the measured default (primary card for every other panel); 3070 8 GB, 3060 12 GB, 3060 8 GB and 3050 8 GB are spec estimates. Decode/prefill for those are extrapolations from the measured 3080 using spec ratios (decode bandwidth-bound, prefill compute-bound), with an 8 GB RAM-spill penalty where the 9.7 GB pack does not fit.",
     "default_card": "RTX 3080 12 GB",

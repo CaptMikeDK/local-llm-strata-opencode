@@ -445,10 +445,71 @@
       }
     },
     {
+      "type": "barchart",
+      "title": "Hybrid workflow — Claude subscription first, local LLM for overflow",
+      "description": "Monthly cost by output-token usage: use the Claude Max subscription's allowance first (community estimate ~10M tokens/mo — Anthropic publishes no cap), then run the overflow on the local rig at Norway power cost (~$0.25/MTok) instead of buying API credits ($10/MTok — ~40x cheaper). 'Local only' skips the subscription entirely. See COST-COMPARE.md.",
+      "id": 16,
+      "gridPos": { "h": 8, "w": 24, "x": 0, "y": 27 },
+      "datasource": { "type": "yesoreyeram-infinity-datasource", "uid": "${DS_INFINITY}" },
+      "targets": [
+        {
+          "type": "json",
+          "refId": "A",
+          "source": "url",
+          "url": "https://raw.githubusercontent.com/CaptMikeDK/local-llm-strata-opencode/main/grafana/data.json",
+          "url_options": { "method": "GET" },
+          "root_selector": "$.hybrid",
+          "parser": "simple",
+          "format": "table",
+          "columns": [
+            { "selector": "usage", "text": "Usage (output tok/mo)", "type": "string" },
+            { "selector": "hybrid_cost", "text": "Hybrid: Max + local overflow", "type": "number" },
+            { "selector": "api_cost", "text": "Max + API credits overflow", "type": "number" },
+            { "selector": "local_cost", "text": "Local only (no subscription)", "type": "number" }
+          ]
+        }
+      ],
+      "options": {
+        "legend": { "displayMode": "list", "placement": "bottom", "showLegend": true },
+        "tooltip": { "mode": "multi", "sort": "none" },
+        "showValue": "auto"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "currencyUSD",
+          "custom": {
+            "fillOpacity": 80,
+            "lineWidth": 1,
+            "groupWidth": 0.7
+          }
+        },
+        "overrides": [
+          {
+            "matcher": { "id": "byName", "options": "Hybrid: Max + local overflow" },
+            "properties": [
+              { "id": "color", "value": { "mode": "fixed", "fixedColor": "#76b900" } }
+            ]
+          },
+          {
+            "matcher": { "id": "byName", "options": "Max + API credits overflow" },
+            "properties": [
+              { "id": "color", "value": { "mode": "fixed", "fixedColor": "#c4162a" } }
+            ]
+          },
+          {
+            "matcher": { "id": "byName", "options": "Local only (no subscription)" },
+            "properties": [
+              { "id": "color", "value": { "mode": "fixed", "fixedColor": "#f78166" } }
+            ]
+          }
+        ]
+      }
+    },
+    {
       "type": "table",
       "title": "GPU head-to-head — RTX 3080 12 GB (default) vs RTX 3070 8 GB / RTX 3060 12 GB / 8 GB / RTX 3050 8 GB",
       "id": 12,
-      "gridPos": { "h": 8, "w": 24, "x": 0, "y": 27 },
+      "gridPos": { "h": 8, "w": 24, "x": 0, "y": 35 },
       "datasource": { "type": "yesoreyeram-infinity-datasource", "uid": "${DS_INFINITY}" },
       "targets": [
         {
@@ -486,7 +547,7 @@
       "title": "Cost per 1M tokens — Local vs Claude Sonnet API",
       "description": "Local (this rig) = RTX 3080 12 GB running Qwen4-35B-A3B, electricity at the Norway NO1 average rate. Sonnet API = Claude Sonnet 5.5 output price. Static snapshot — see COST-COMPARE.md.",
       "id": 13,
-      "gridPos": { "h": 8, "w": 24, "x": 0, "y": 35 },
+      "gridPos": { "h": 8, "w": 24, "x": 0, "y": 43 },
       "datasource": { "type": "yesoreyeram-infinity-datasource", "uid": "${DS_INFINITY}" },
       "targets": [
         {
@@ -541,7 +602,7 @@
       "title": "Decode speed — RTX 3080 12 GB vs RTX 3060 8 GB",
       "description": "RTX 3080 12 GB = measured (this repo's bench). RTX 3060 8 GB = estimated, midpoint of the 20–40 tok/s range in COST-COMPARE.md (spec extrapolation — the Q4_K_XL pack doesn't fit 8 GB; smaller quant / RAM spill).",
       "id": 14,
-      "gridPos": { "h": 8, "w": 12, "x": 0, "y": 43 },
+      "gridPos": { "h": 8, "w": 12, "x": 0, "y": 51 },
       "datasource": { "type": "yesoreyeram-infinity-datasource", "uid": "${DS_INFINITY}" },
       "targets": [
         {
@@ -596,7 +657,7 @@
       "title": "Prefill speed — RTX 3080 12 GB vs RTX 3060 8 GB",
       "description": "RTX 3080 12 GB = measured (this repo's bench). RTX 3060 8 GB = estimated, midpoint of the 800–1,200 tok/s range in COST-COMPARE.md (spec extrapolation — bandwidth 240 vs 912 GB/s, 3,584 vs 8,960 CUDA cores).",
       "id": 15,
-      "gridPos": { "h": 8, "w": 12, "x": 12, "y": 43 },
+      "gridPos": { "h": 8, "w": 12, "x": 12, "y": 51 },
       "datasource": { "type": "yesoreyeram-infinity-datasource", "uid": "${DS_INFINITY}" },
       "targets": [
         {

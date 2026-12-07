@@ -89,6 +89,29 @@ def _be_label(plan_usd):
 # Quick lookup for the 3080-vs-3060 8 GB diff panels below.
 _gc = {g["card"]: g for g in prices["gpu_compare"]["gpus"]}
 
+# ------------------------------------------------------- hybrid workflow model
+# Claude-subscription-first, local-LLM-overflow: the subscription covers an
+# estimated monthly token allowance; overflow beyond it runs on the local rig
+# (Norway power) instead of buying API credits. Allowances are COMMUNITY
+# ESTIMATES — Anthropic publishes no token caps (see prices.json "hybrid").
+# The headline (local overflow ~40x cheaper than API credits) is allowance-
+# independent: it only uses the Sonnet API rate and the computed local $/MTok.
+hy = prices["hybrid"]
+allowance_mtok = hy["max_allowance_mtok_month"]
+overflow_api_mtok = hy["overflow_usd_mtok"]
+local_mtok_norway = cost_per_mtok["Norway"]
+hybrid_rows = []
+for usage_mtok in hy["usage_scenarios_mtok_month"]:
+    overflow = max(0.0, usage_mtok - allowance_mtok)
+    hybrid_rows.append(
+        {
+            "usage": f"{usage_mtok}M",
+            "hybrid_cost": round(cmax + overflow * local_mtok_norway, 2),
+            "api_cost": round(cmax + overflow * overflow_api_mtok, 2),
+            "local_cost": round(usage_mtok * local_mtok_norway, 2),
+        }
+    )
+
 # ------------------------------------------------------------------- assemble
 data = {
     "meta": {
@@ -151,6 +174,9 @@ data = {
         {"item": "Local power = Claude Ultra at", "value": _be_label(cultra)},
         {"item": "Caps", "value": "None — only limit: 131K context"},
     ],
+    # Hybrid workflow: Claude subscription tokens first, local LLM for overflow.
+    # Monthly cost by output-token usage. Allowance = community estimate (see above).
+    "hybrid": hybrid_rows,
     "gpu_compare": [
         {
             "card": g["card"],
