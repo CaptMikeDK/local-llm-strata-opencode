@@ -100,8 +100,6 @@ def one_request(key: str, prompt: str, max_tokens: int, label: str) -> dict:
     usage = (last or {}).get("usage") or {}
     predicted = timings.get("predicted_n") or usage.get("completion_tokens") or 0
     prompt_n = timings.get("prompt_n") or usage.get("prompt_tokens") or 0
-    pred_ms = timings.get("predicted_ms") or 0
-    prompt_ms = timings.get("prompt_ms") or 0
     draft = timings.get("draft_n") or 0
     accepted = timings.get("draft_n_accepted") or 0
     return {
@@ -134,6 +132,7 @@ def gpu_snapshot() -> dict:
                 "--format=csv,noheader,nounits",
             ],
             capture_output=True,
+            check=False,
             text=True,
             timeout=15,
         ).stdout.strip()
@@ -145,7 +144,7 @@ def gpu_snapshot() -> dict:
             "util_pct": int(util),
             "driver": drv,
         }
-    except Exception as exc:  # noqa: BLE001
+    except Exception as exc:
         return {"error": str(exc)}
 
 
@@ -174,12 +173,18 @@ def main() -> None:
 
     # 2. decode x3
     decode_prompts = [
-        "Explain in detail how an NVMe SSD differs from a SATA SSD, covering the interface, "
-        "latency, queue depth, and why file systems matter.",
-        "Describe step by step how a compiler turns C source code into an optimized executable, "
-        "including parsing, intermediate representation, and optimization passes.",
-        "Write a detailed technical overview of how transformer attention works, covering query, "
-        "key, and value projections and the softmax scaling.",
+        (
+            "Explain in detail how an NVMe SSD differs from a SATA SSD, covering the interface, "
+            "latency, queue depth, and why file systems matter."
+        ),
+        (
+            "Describe step by step how a compiler turns C source code into an optimized executable, "
+            "including parsing, intermediate representation, and optimization passes."
+        ),
+        (
+            "Write a detailed technical overview of how transformer attention works, covering query, "
+            "key, and value projections and the softmax scaling."
+        ),
     ]
     dec = []
     for i, p in enumerate(decode_prompts, 1):
