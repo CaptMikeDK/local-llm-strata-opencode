@@ -176,16 +176,42 @@ opencode --version    # tested with 2.4.5
 
 ## 4. Connect OpenCode to Strata
 
-Easiest path — let Strata wire it up:
+Two ways to do it: let Strata write the config for you, or add the provider
+block by hand. Hand-adding is documented here because it's also what you need
+to know to tune the setup later.
+
+### Option A — automatic
 
 ```powershell
 strata connect opencode
 ```
 
-Or configure it by hand in `~/.config/opencode/opencode.json`:
+Strata writes the provider block into OpenCode's config for you. Done — skip
+to [Selecting the model](#selecting-the-model).
+
+### Option B — by hand
+
+**Where the file lives.** OpenCode reads config from several places, merged
+lowest → highest precedence:
+
+| # | File | Scope |
+|---|---|---|
+| 1 | `~/.config/opencode/opencode.json` (Windows: `%USERPROFILE%\.config\opencode\`) | every project, this user |
+| 2 | `opencode.json` in the project root (or any parent directory) | this project |
+| 3 | `.opencode/opencode.json` in the project | this project, overrides #2 |
+| 4 | `%ProgramData%\opencode` (Windows) / `/etc/opencode` (Linux) | machine-wide, overrides all |
+
+For a local engine, the global file (#1) is the right home — the endpoint is
+the same for every project. Both `.json` and `.jsonc` work; JSONC allows
+comments and trailing commas. Add `"$schema": "https://opencode.ai/config.json"`
+as the first key for editor autocomplete and validation. Config changes apply
+live — OpenCode watches the file, no restart needed.
+
+**The minimal working config** (global file, `~/.config/opencode/opencode.json`):
 
 ```jsonc
 {
+  "$schema": "https://opencode.ai/config.json",
   "model": "strata/qwen4-35b-a3b-ud-q4_k_xl",
   "providers": {
     "strata": {
@@ -215,8 +241,119 @@ Or configure it by hand in `~/.config/opencode/opencode.json`:
 }
 ```
 
-Start OpenCode in any project and select the `strata` model. That's it — no
-cloud account, no API key to manage, nothing leaves the machine.
+Field by field:
+
+| Field | Why it's there |
+|---|---|
+| `"model"` | Default model, `provider/model` format — OpenCode starts on Strata instead of asking |
+| `package` | The runtime that speaks OpenAI's chat-completions API — what Strata's engine exposes |
+| `settings.baseURL` | The engine's loopback endpoint. The port comes from `strata status` (it can change between installs) |
+| `settings.apiKey` | The engine doesn't check credentials on loopback; any placeholder string works |
+| `headerTimeout` / `chunkTimeout` | Milliseconds. Defaults are 5 min (headers) / 15 min (chunks); 600000 = 10 min each, generous headroom for long prefills and deep-reasoning turns |
+| `capabilities` | `tools: true` enables agent tool-calling; `input: ["text", "image"]` matches the model's vision tower; `reasoning.toggle` exposes the think/no-think switch |
+| `limit` | Context window OpenCode may use for trimming: 131072 total, 122880 prompt, 8192 completion |
+
+### The full production config (what this repo actually runs)
+
+The minimal config works, but the real one adds three things: a
+`compatibility` block so OpenCode parses the engine's reasoning stream
+correctly, `body` defaults for sampling, and **variants** — named presets you
+can switch between with one keystroke:
+
+```jsonc
+{
+  "$schema": "https://opencode.ai/config.json",
+  "model": "strata/qwen4-35b-a3b-ud-q4_k_xl",
+  "providers": {
+    "strata": {
+      "package": "@opencode/ai/providers/openai-compatible",
+      "name": "Strata (local)",
+      "settings": {
+        "baseURL": "http://127.0.0.1:<port>/v1",
+        "apiKey": "strata-local",
+        "headerTimeout": 600000,
+        "chunkTimeout": 600000
+      },
+      "models": {
+        "qwen4-35b-a3b-ud-q4_k_xl": {
+          "name": "Qwen4-35B-A3B UD-Q4_K_XL (Strata local, 128K)",
+          "type": "chat",
+          "capabilities": {
+            "tools": true,
+            "input": ["text", "image"],
+            "output": ["text"],
+            "reasoning": {
+              "supported": true,
+              "toggle": true,
+              "effort": ["none", "low", "medium", "high"],
+              "budget": { "min": 0, "max": 8192 }
+            }
+          },
+          "compatibility": {
+            "reasoningField": "reasoning_content",
+            "supportsThinkingBlockBinding": true,
+            "supportsEffortUpdates": true,
+            "supportsPromptCacheKey": true
+          },
+          "limit": { "context": 131072, "input": 122880, "output": 8192 },
+          "body": {
+            "reasoning_effort": "medium",
+            "reasoning_budget_tokens": 2048,
+            "temperature": 0.7,
+            "top_p": 0.9,
+            "top_k": 20,
+            "min_p": 0.0
+          },
+          "variants": [
+            { "id": "think",  "body": { "reasoning_effort": "high",   "reasoning_budget_tokens": 6144, "temperature": 1.0, "top_p": 0.95 } },
+            { "id": "medium", "body": { "reasoning_effort": "medium", "reasoning_budget_tokens": 2048, "temperature": 0.7, "top_p": 0.9 } },
+            { "id": "fast",   "body": { "reasoning_effort": "low",    "reasoning_budget_tokens": 1024, "temperature": 0.6, "top_p": 0.85 } },
+            { "id": "plan",   "body": { "reasoning_effort": "high",   "reasoning_budget_tokens": 6144, "temperature": 0.5, "top_p": 0.95, "top_k": 20, "min_p": 0.0 } },
+            { "id": "none",   "body": { "reasoning_effort": "none",   "temperature": 0.7, "top_p": 0.8, "top_k": 20, "min_p": 0.0, "presence_penalty": 1.5 } }
+          ]
+        }
+      }
+    }
+  }
+}
+```
+
+What the extra pieces do:
+
+- **`compatibility.reasoningField: "reasoning_content"`** — the engine streams
+  the model's chain-of-thought in a separate `reasoning_content` field (not
+  `reasoning`). Without this, OpenCode shows reasoning as plain text or drops
+  it. The three `supports*` flags turn on thinking-block binding, live effort
+  changes, and prompt-cache key passthrough.
+- **`body`** — JSON merged into *every* request: sampling defaults plus a
+  medium reasoning budget (2048 tokens). The engine accepts these as
+  OpenAI-compatible parameters.
+- **`variants`** — named presets overriding `body` per mode:
+
+  | Variant | Reasoning | Sampling | Use for |
+  |---|---|---|---|
+  | `think` | high, 6144-token budget | temp 1.0 | hard bugs, architecture |
+  | `medium` | medium, 2048 | temp 0.7 | everyday coding (default) |
+  | `fast` | low, 1024 | temp 0.6 | quick edits, renames, chat |
+  | `plan` | high, 6144 | temp 0.5 | planning — deterministic and thorough |
+  | `none` | off | temp 0.7, presence-penalty 1.5 | fastest replies, no thinking tokens |
+
+You can also add more models under the same provider (a second Strata profile
+on another port, a smaller fallback model, …) — each entry under `models`
+becomes `strata/<model-id>`.
+
+### Selecting the model
+
+Start `opencode` in any project, then:
+
+- `/models` → pick **Strata (local)** → pick the model (and a variant).
+- Or set it once in config: `"model": "strata/qwen4-35b-a3b-ud-q4_k_xl"`.
+- Variants can be selected per-session as `strata/qwen4-35b-a3b-ud-q4_k_xl#think`
+  (agent and command model references support the `#variant` suffix).
+
+Sanity check: ask it something and watch `strata monitor` — if tokens are
+flowing there, the wiring is good. No cloud account, no API key to manage,
+nothing leaves the machine.
 
 ## 5. (Optional) Reproduce the benchmark
 
