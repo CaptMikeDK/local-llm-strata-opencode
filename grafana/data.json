@@ -210,6 +210,15 @@
       "fits_35b": "yes"
     },
     {
+      "card": "RX 6800 16 GB",
+      "decode_tps": 70,
+      "prefill_tps": 1900,
+      "tgp_w": 250,
+      "bandwidth_gbs": 512,
+      "status": "estimated",
+      "fits_35b": "yes"
+    },
+    {
       "card": "RTX 3070 8 GB",
       "decode_tps": 53,
       "prefill_tps": 1700,

@@ -45,7 +45,7 @@
     "usage_note": "Monthly output-token scenarios. A realistic heavy agentic day is ~0.5M output tokens (COST-COMPARE.md) ~ 15M/mo; heavier agent months reach 100-300M."
   },
   "gpu_compare": {
-    "_comment": "3080 12 GB is the measured default (primary card for every other panel); 3070 8 GB, 3060 12 GB, 3060 8 GB and 3050 8 GB are spec estimates. Decode/prefill for those are extrapolations from the measured 3080 using spec ratios (decode bandwidth-bound, prefill compute-bound), with an 8 GB RAM-spill penalty where the 9.7 GB pack does not fit.",
+    "_comment": "3080 12 GB is the measured default (primary card for every other panel); RX 6800 16 GB, 3070 8 GB, 3060 12 GB, 3060 8 GB and 3050 8 GB are spec estimates. Decode/prefill for those are extrapolations from the measured 3080 using spec ratios (decode bandwidth-bound, prefill compute-bound), with an 8 GB RAM-spill penalty where the 9.7 GB pack does not fit. RX 6800: decode = 124.5 x 512/912; prefill = FP32 TFLOPS ratio (16.2/30.6) x 3644 (cross-vendor compute proxy); runs via llama.cpp ROCm/Vulkan community builds (gfx1030 unofficial), not the Strata CUDA path.",
     "default_card": "RTX 3080 12 GB",
     "gpus": [
       {
@@ -59,6 +59,18 @@
         "bandwidth_gbs": 912,
         "cuda_cores": 8960,
         "status": "measured",
+        "fits_35b": true
+      },
+      {
+        "card": "RX 6800 16 GB",
+        "role": "comparison",
+        "vram_gb": 16,
+        "model": "Qwen4-35B-A3B Q4_K_XL (llama.cpp ROCm/Vulkan community builds — gfx1030 unofficial, not the Strata CUDA path)",
+        "decode_tps": 70,
+        "prefill_tps": 1900,
+        "tgp_w": 250,
+        "bandwidth_gbs": 512,
+        "status": "estimated",
         "fits_35b": true
       },
       {

@@ -422,7 +422,7 @@
       "title": "Speed \u2014 what we're on",
       "id": 7,
       "gridPos": {
-        "h": 5,
+        "h": 4,
         "w": 8,
         "x": 0,
         "y": 12
@@ -483,7 +483,7 @@
       "title": "Power breakdown (under load)",
       "id": 8,
       "gridPos": {
-        "h": 5,
+        "h": 4,
         "w": 8,
         "x": 8,
         "y": 12
@@ -549,7 +549,7 @@
       "title": "Cost per 1M output tokens ($)",
       "id": 9,
       "gridPos": {
-        "h": 5,
+        "h": 4,
         "w": 8,
         "x": 16,
         "y": 12
@@ -631,7 +631,7 @@
         "h": 4,
         "w": 8,
         "x": 0,
-        "y": 17
+        "y": 16
       },
       "datasource": {
         "type": "yesoreyeram-infinity-datasource",
@@ -764,7 +764,7 @@
       "id": 11,
       "gridPos": {
         "h": 9,
-        "w": 24,
+        "w": 8,
         "x": 0,
         "y": 3
       },
@@ -823,7 +823,7 @@
         "h": 4,
         "w": 12,
         "x": 12,
-        "y": 21
+        "y": 20
       },
       "datasource": {
         "type": "yesoreyeram-infinity-datasource",
@@ -940,10 +940,10 @@
       "title": "GPU head-to-head \u2014 RTX 3080 12 GB (default) vs RTX 3070 8 GB / RTX 3060 12 GB / 8 GB / RTX 3050 8 GB",
       "id": 12,
       "gridPos": {
-        "h": 5,
-        "w": 24,
-        "x": 0,
-        "y": 25
+        "h": 9,
+        "w": 16,
+        "x": 8,
+        "y": 3
       },
       "datasource": {
         "type": "yesoreyeram-infinity-datasource",
@@ -1025,7 +1025,7 @@
         "h": 4,
         "w": 8,
         "x": 8,
-        "y": 17
+        "y": 16
       },
       "datasource": {
         "type": "yesoreyeram-infinity-datasource",
@@ -1127,7 +1127,7 @@
         "h": 4,
         "w": 8,
         "x": 16,
-        "y": 17
+        "y": 16
       },
       "datasource": {
         "type": "yesoreyeram-infinity-datasource",
@@ -1229,7 +1229,7 @@
         "h": 4,
         "w": 12,
         "x": 0,
-        "y": 21
+        "y": 20
       },
       "datasource": {
         "type": "yesoreyeram-infinity-datasource",
