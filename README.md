@@ -56,11 +56,14 @@ The long way round, with manual configuration and troubleshooting:
 - **[COST-COMPARE.md](COST-COMPARE.md)** — Claude API & subscription pricing vs.
   local running cost: energy math with Norwegian, US, and UK power prices,
   break-even on the GPU, and an honest quality comparison.
-- **Charts** — rendered with the AntV chart MCP server (`@antv/mcp-server-chart`)
-  and committed straight into `assets/`, so the repo carries **no dashboard
-  backend and no external runtime dependency**. Regenerate by re-rendering the
-  charts and re-downloading them; the numbers behind each one live in
-  [COST-COMPARE.md](COST-COMPARE.md) and [RESULTS.md](RESULTS.md):
+- **Charts** — committed straight into `assets/`, so the repo carries **no
+  dashboard backend and no external runtime dependency**. Every chart is
+  reproducible from source: `scripts/extra_charts.py` regenerates the five
+  below with matplotlib, and `scripts/chart.py` renders `strata-speed-test.png`
+  from `results/results.json`. The numbers behind them live in
+  [COST-COMPARE.md](COST-COMPARE.md) and [RESULTS.md](RESULTS.md), and
+  `scripts/check_consistency.py` (run in CI) fails the build when those
+  documented figures drift from the benchmark data:
   - `power-breakdown.png` — where the 450 W wall draw goes (GPU / CPU / board)
   - `cost-per-mtok.png` — local rig vs Claude API across Norway / UK / US prices
   - `decode-compare.png` — UD-Q4_K_XL vs GSQ-RCO-IQ3_XXS (**+40.7%**)
