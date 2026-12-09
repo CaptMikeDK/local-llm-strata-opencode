@@ -305,4 +305,12 @@ python scripts/disk_bench.py C: F:                  # unbuffered NVMe test (driv
 config at run time and never prints or stores it.
 
 Raw numbers from the run: [`results/results.json`](results/results.json).
+
+> **Two UD-Q4_K_XL passes exist.** A later re-run recorded decode 124.5 tok/s,
+> prefill 3,644 tok/s and 76% spec acceptance; it is archived as
+> [`results/results-udq4-rerun.json`](results/results-udq4-rerun.json). The
+> figures in this document, the charts and the cost model all use the
+> December 7 pass above. The rerun is kept for run-to-run variance reference
+> only and is not quoted elsewhere.
+
 Install guide: [HOWTO.md](HOWTO.md) · Cost analysis: [COST-COMPARE.md](COST-COMPARE.md)
