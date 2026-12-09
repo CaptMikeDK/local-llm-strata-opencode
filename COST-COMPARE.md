@@ -2,7 +2,10 @@
 
 Comparing **Claude (API + subscriptions)** against **running a local model on a
 consumer GPU with 8 GB+ VRAM** — using the measured numbers from this machine
-(RTX 3080 12 GB, Qwen4-35B-A3B UD-Q4_K_XL via Strata).
+(RTX 3080 12 GB, Qwen4-35B-A3B via Strata). Two quantizations are carried
+through the cost math: the December 7 **UD-Q4_K_XL** baseline and the faster
+December 8–9 **GSQ-RCO-IQ3_XXS** build (7-run mean, see
+[RESULTS.md](RESULTS.md)).
 
 ![Claude vs. local cost comparison](assets/cost-compare.png)
 
@@ -11,22 +14,30 @@ consumer GPU with 8 GB+ VRAM** — using the measured numbers from this machine
 
 ## The measured local baseline
 
-| Metric | Measured value |
-|---|---|
-| Decode (generation) | **121.8 tok/s** avg |
-| Prefill (prompt processing) | up to 3,606 tok/s |
-| Power draw under load | ~450 W wall (RTX 3080 320 W TGP + system) |
-| Tokens per hour of continuous generation | 121.8 × 3600 ≈ **0.44 MTok/h** |
+| Metric | UD-Q4_K_XL (Dec 7) | GSQ-RCO-IQ3_XXS (Dec 8–9) |
+|---|---|---|
+| Decode (generation) | **121.8 tok/s** avg | **171.4 tok/s** avg (7-run mean) |
+| Prefill (prompt processing) | up to 3,606 tok/s | up to 3,903 tok/s |
+| Power draw under load | ~450 W wall (RTX 3080 320 W TGP + system) | ~450 W wall — same rig, same load |
+| Tokens per hour of continuous generation | 121.8 × 3600 ≈ **0.44 MTok/h** | 171.4 × 3600 ≈ **0.62 MTok/h** |
+| Energy per 1M output tokens | **1.03 kWh** | **0.73 kWh** |
 
 **Energy cost per million output tokens** (at $0.30/kWh):
 
 ```text
-0.45 kW × $0.30/kWh = $0.135 per hour
-$0.135 ÷ 0.44 MTok/h ≈ $0.31 per MTok   (electricity only)
+0.45 kW × $0.30/kWh = $0.135 per hour        (identical for both builds)
+
+UD-Q4_K_XL:       $0.135 ÷ 0.44 MTok/h ≈ $0.31 per MTok
+GSQ-RCO-IQ3_XXS:  $0.135 ÷ 0.62 MTok/h ≈ $0.22 per MTok
 ```
 
+The GSQ build is **29% cheaper per token** on electricity. Not because it draws
+less power — the rig still pulls ~450 W either way — but because it finishes the
+same work in fewer seconds.
+
 **Fully amortized** — adding a $600 GPU over 4 years at 6 h/day of use
-($0.07/h): **≈ $0.46 per MTok**, all-in.
+($0.0685/h of hardware): **≈ $0.46 per MTok** with UD-Q4_K_XL, **≈ $0.33** with
+GSQ-RCO-IQ3_XXS, all-in.
 
 Prefill is negligible: 1M prompt tokens ≈ 4.6 min of GPU ≈ $0.01–0.02.
 
@@ -312,15 +323,16 @@ spring afternoons in the north occasionally pay you to consume power.
 - Dec, NO4: **~0.71 NOK/kWh** (~$0.07) · 2026 avg NO4: ~0.86 NOK/kWh
 
 **Local energy demand (measured):** 121.8 tok/s at ~450 W → **~1.03 kWh per
-million output tokens**. At USD/NOK 9.95:
+million output tokens**. The GSQ-RCO-IQ3_XXS build at 171.4 tok/s needs **~0.73
+kWh** for the same million tokens. At USD/NOK 9.95:
 
-| Scenario | All-in price | Cost per 1M output tokens |
-|---|---|---|
-| Dec 2026, NO1/2/5 (peak) | 3.50 NOK/kWh | **~3.6 NOK ($0.36)** |
-| 2026 avg, NO1 | 2.11 NOK/kWh | ~2.2 NOK ($0.22) |
-| Dec 2026, NO4 | 0.71 NOK/kWh | **~0.7 NOK ($0.07)** |
-| Claude Sonnet 5.5 API | — | 100 NOK ($10) |
-| Claude Fable 5.2 API | — | 400 NOK ($40) |
+| Scenario | All-in price | UD-Q4_K_XL (1.03 kWh) | GSQ-RCO-IQ3_XXS (0.73 kWh) |
+|---|---|---|---|
+| Dec 2026, NO1/2/5 (peak) | 3.50 NOK/kWh | ~3.6 NOK ($0.36) | **~2.6 NOK ($0.26)** |
+| 2026 avg, NO1 | 2.11 NOK/kWh | ~2.2 NOK ($0.22) | ~1.5 NOK ($0.15) |
+| Dec 2026, NO4 | 0.71 NOK/kWh | ~0.7 NOK ($0.07) | **~0.5 NOK ($0.05)** |
+| Claude Sonnet 5.5 API | — | 100 NOK ($10) | 100 NOK ($10) |
+| Claude Fable 5.2 API | — | 400 NOK ($40) | 400 NOK ($40) |
 
 **Monthly electricity bill by usage** (GPU load hours, 0.45 kW):
 
@@ -369,21 +381,25 @@ Average residential electricity prices (Dec 2026):
 | 🇳🇴 Norway, Dec NO1 (for reference) | ~3.50 NOK/kWh all-in | elspot.nu estimate | ~$0.35 |
 
 FX: 1 GBP = 1.295 USD (Dec 4, 2026). At the measured **1.03 kWh per million
-output tokens**:
+output tokens** (UD-Q4_K_XL) and **0.73 kWh** (GSQ-RCO-IQ3_XXS):
 
-| Region | Cost per 1M output tokens | vs. Sonnet 5.5 API ($10) | vs. Fable 5.2 API ($40) |
-|---|---|---|---|
-| US national avg | **~$0.19** | 53× cheaper | 214× cheaper |
-| US cheapest state (ND) | ~$0.08 | 123× cheaper | 490× cheaper |
-| US most expensive (HI) | ~$0.39 | 26× cheaper | 102× cheaper |
-| UK (cap rate) | **~$0.35** (£0.27) | 28× cheaper | 114× cheaper |
-| Norway Dec, Oslo | ~$0.36 | 28× cheaper | 111× cheaper |
+| Region | UD-Q4_K_XL | vs. Sonnet 5.5 ($10) | GSQ-RCO-IQ3_XXS | vs. Sonnet 5.5 ($10) | vs. Fable 5.2 ($40) |
+|---|---|---|---|---|---|
+| US national avg | **~$0.19** | 53× cheaper | **~$0.13** | 76× cheaper | 305× cheaper |
+| US cheapest state (ND) | ~$0.08 | 123× cheaper | ~$0.06 | 174× cheaper | 694× cheaper |
+| US most expensive (HI) | ~$0.39 | 26× cheaper | ~$0.28 | 36× cheaper | 144× cheaper |
+| UK (cap rate) | **~$0.35** (£0.27) | 28× cheaper | **~$0.25** (£0.19) | 40× cheaper | 161× cheaper |
+| Norway Dec, Oslo | ~$0.36 | 28× cheaper | ~$0.26 | 39× cheaper | 156× cheaper |
 
 ### The electricity bill vs. Claude subscriptions
 
 Same measured basis as the Norway section: **0.45 kW under load** (121.8 tok/s
 at ~450 W at the wall). Monthly bill at US and UK prices, next to what the
-same money buys on Anthropic's plans:
+same money buys on Anthropic's plans.
+
+These rows are **identical for the GSQ build** — the bill tracks GPU-hours, not
+tokens. A faster model at the same wall draw costs the same per hour; it just
+produces more tokens inside those hours.
 
 | GPU usage | Energy/mo | US avg ($0.18/kWh) | UK (~$0.34/kWh) | vs. Pro ($20)¹ | vs. Max ($100)¹ | vs. Ultra ($200)¹ |
 |---|---|---|---|---|---|---|

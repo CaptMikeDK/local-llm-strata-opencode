@@ -96,6 +96,39 @@ executed on December 8; runs 6–7 on December 9.
 > `ud-q4_k_xl` pack documented above, so they are not directly comparable to the
 > December 7 numbers.
 
+### Versus the December 7 baseline (UD-Q4_K_XL)
+
+The two passes ran different quantizations, so this is a **build comparison, not a
+repeat measurement**. Only rows this repo can independently support are listed —
+claims that could not be verified against the archived runs or the engine are
+omitted rather than repeated.
+
+| Metric | UD-Q4_K_XL (Dec 7) | GSQ-RCO-IQ3_XXS (Dec 8–9) | Δ |
+|---|---|---|---|
+| Decode (average) | 121.8 tok/s | **171.4 tok/s** | **+40.7%** |
+| Prefill (top tier, ~6.7K) | 3,606 tok/s | **3,903 tok/s** | **+8.2%** |
+| Speculative acceptance | 72.0% | 67.8% | **−4.2 pp** |
+| VRAM resident | 9.7 GB | 9.80–11.70 GB | bimodal |
+
+**Read the +40.7% with three caveats:**
+
+- **Asymmetric sampling.** The baseline is a single pass (3 samples × 512 tokens);
+  the comparison is 7 runs (21 samples × 256 tokens). A 7-run mean is being compared
+  against one pass, not against another mean.
+- **Sample length differs.** December 7 generated 512 tokens per sample, December 8–9
+  generated 256. Shorter generations carry proportionally more ramp-up, which biases
+  the newer figure *down* — so +40.7% is conservative on this axis, not inflated.
+- **"Peak" means two different things.** 171.4 is the mean of run-averages; the
+  highest *single* decode sample across all 21 was **184.1** (run 3). The prefill
+  3,903 is a mean of top-tier measurements whose single-run peak was 3,922.
+
+Lower speculative acceptance alongside higher decode is consistent with the faster
+build accepting proportionally more of fewer drafts — throughput rose while the
+acceptance ratio fell.
+
+VRAM headroom in the high cache state is **587 MiB** (11,701 of 12,288 MiB). The
+model fits in 12 GB, but tightly.
+
 ### Generation (decode) — 7 runs × 3 samples of 256 tokens
 
 | Run | Date | Samples (tok/s) | Run avg | Spec accept |
@@ -177,6 +210,44 @@ decode moved under 2%. Note that the ~9.8 GB state is the minority case here (3 
 Run 1's JSON was overwritten by the second run before archiving — its figures above
 come from the captured console output. Every other table cell in this section was
 verified programmatically against the archived JSON files.
+
+## Electricity cost per million tokens
+
+Both builds were measured at the **same ~450 W wall draw** under load (RTX 3080
+320 W TGP + system), so the energy per token differs only because the GSQ build
+finishes the same work in fewer seconds. Methodology, sourced electricity prices
+and FX rates live in [COST-COMPARE.md](COST-COMPARE.md); the figures below are
+derived from them, not independently sourced.
+
+| Build | Decode | Tokens/hour | Energy per 1M output tokens |
+|---|---|---|---|
+| UD-Q4_K_XL (Dec 7) | 121.8 tok/s | 0.44 MTok/h | **1.03 kWh** |
+| GSQ-RCO-IQ3_XXS (Dec 8–9) | 171.4 tok/s | 0.62 MTok/h | **0.73 kWh** |
+
+At $0.30/kWh that is **$0.31 → $0.22 per MTok**, a **29% reduction**. Fully
+amortized over a $600 GPU across 4 years at 6 h/day: **$0.46 → $0.33 per MTok**.
+
+Cost per 1M output tokens by region, at the sourced rates in COST-COMPARE.md:
+
+| Region | Rate | UD-Q4_K_XL | GSQ-RCO-IQ3_XXS |
+|---|---|---|---|
+| 🇳🇴 NO1 Oslo, Dec 2026 | 3.50 NOK/kWh (~$0.35) | ~$0.36 | **~$0.26** |
+| 🇳🇴 NO1 Oslo, 2026 avg | 2.11 NOK/kWh (~$0.21) | ~$0.22 | **~$0.15** |
+| 🇳🇴 NO4 Tromsø, Dec 2026 | 0.71 NOK/kWh (~$0.07) | ~$0.07 | **~$0.05** |
+| 🇺🇸 US national avg | $0.18/kWh | ~$0.19 | **~$0.13** |
+| 🇬🇧 UK Ofgem cap | ~$0.34/kWh | ~$0.35 | **~$0.25** |
+
+Two caveats worth keeping attached to these numbers:
+
+- **This is marginal electricity only.** It excludes hardware amortization, cooling
+  overhead beyond the measured wall draw, and idle draw between requests. The
+  monthly-bill tables in COST-COMPARE.md track GPU-hours, so they are unchanged by
+  the faster build — a quicker model costs the same per hour, it just yields more
+  tokens inside that hour.
+- **Norway is not uniformly cheap.** At the sourced 2026 Nord Pool rates, US
+  national average ($0.18/kWh) is cheaper than every Norwegian price area listed
+  here, because December NO1 spot runs ~3.50 NOK/kWh. The cheap-Norway case holds
+  for NO4/Tromsø and for off-peak scheduling, not for Oslo in December.
 
 ## Live monitoring (Strata dashboard)
 

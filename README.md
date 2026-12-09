@@ -56,13 +56,22 @@ The long way round, with manual configuration and troubleshooting:
 - **[COST-COMPARE.md](COST-COMPARE.md)** — Claude API & subscription pricing vs.
   local running cost: energy math with Norwegian, US, and UK power prices,
   break-even on the GPU, and an honest quality comparison.
-- **[grafana/](grafana/)** — importable Grafana dashboard (15 panels, Infinity
-  datasource reading `data.json` from this repo — no backend): local cost vs
-  Claude Pro/API across Norway/UK/US power prices, plus an **RTX 3080 12 GB vs
-  RTX 3060 8 GB / RTX 3050 8 GB** head-to-head (decode & prefill charts + spec
-  table). Setup: [grafana/README.md](grafana/README.md).
+- **Charts** — rendered with the AntV chart MCP server (`@antv/mcp-server-chart`)
+  and committed straight into `assets/`, so the repo carries **no dashboard
+  backend and no external runtime dependency**. Regenerate by re-rendering the
+  charts and re-downloading them; the numbers behind each one live in
+  [COST-COMPARE.md](COST-COMPARE.md) and [RESULTS.md](RESULTS.md):
+  - `power-breakdown.png` — where the 450 W wall draw goes (GPU / CPU / board)
+  - `cost-per-mtok.png` — local rig vs Claude API across Norway / UK / US prices
+  - `decode-compare.png` — UD-Q4_K_XL vs GSQ-RCO-IQ3_XXS (**+40.7%**)
+  - `monthly-vs-claude.png` — electricity by usage hours vs Claude Pro $20/mo
+  - `gpu-tiers-decode.png` — decode throughput across GPU tiers
 
-![Grafana dashboard — 3080 12 GB vs 3060 8 GB head-to-head](assets/grafana-gpu-compare.jpeg)
+![Cost per 1M output tokens — local rig vs Claude API](assets/cost-per-mtok.png)
+
+![Power breakdown — where the 450 W wall draw goes](assets/power-breakdown.png)
+
+![Decode throughput — UD-Q4_K_XL vs GSQ-RCO-IQ3_XXS](assets/decode-compare.png)
 
 ## Hardware
 

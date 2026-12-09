@@ -34,7 +34,7 @@ PROFILES = [
         "prefill": "3,606 tok/s",
         "ttft": "0.47 s",
         "vram": "9.7 / 12 GB resident",
-        "power": "320 W TGP (~509 W wall)",
+        "power": "320 W TGP (~450 W wall)",
         "flags": [
             "--max-context 131072",
             "--kv int8",
