@@ -1,9 +1,9 @@
 """Verify that documented figures match the benchmark data.
 
 Catches the failure mode commit f979171 introduced: results/results.json was
-overwritten with a later UD-Q4 pass (decode 124.5, prefill 3644) while
-RESULTS.md still documented the December 7 figures (121.8 / 3606), and
-nothing detected the divergence.
+overwritten with a later UD-Q4 pass (decode 124.5, prefill 3644) while the
+docs still recorded the December 7 figures (121.8 / 3606), and nothing
+detected the divergence. The benchmark tables now live in README.md.
 
 Text-based only — no matplotlib, no rendering. That is deliberate:
 scripts/chart.py forces font.family "Segoe UI", a proprietary Microsoft font
@@ -22,7 +22,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 
 RESULTS = json.loads((ROOT / "results" / "results.json").read_text(encoding="utf-8"))
-RESULTS_MD = (ROOT / "RESULTS.md").read_text(encoding="utf-8")
+README_MD = (ROOT / "README.md").read_text(encoding="utf-8")
 EXTRA = (ROOT / "scripts" / "extra_charts.py").read_text(encoding="utf-8")
 CHART = (ROOT / "scripts" / "chart.py").read_text(encoding="utf-8")
 
@@ -66,18 +66,18 @@ print(f"  prefill peak {pre_peak}")
 print(f"  spec avg {spec_avg_pct}%   vram {vram_gb}/{vram_total_gb} GB")
 print()
 
-# ------------------------------------------------------- RESULTS.md documents
-print("RESULTS.md:")
+# ------------------------------------------------------- README.md documents
+print("README.md:")
 for i, v in enumerate(dec_tps, 1):
-    check_literal(f"decode run {i} = {v}", RESULTS_MD, f"| {i} | {v} |")
-check_literal(f"decode average = {dec_avg}", RESULTS_MD, f"**{dec_avg}**")
+    check_literal(f"decode run {i} = {v}", README_MD, f"| {i} | {v} |")
+check_literal(f"decode average = {dec_avg}", README_MD, f"**{dec_avg}**")
 
 for tokens, tps in pre_pairs:
-    check_literal(f"prefill {tokens:,} -> {round(tps):,}", RESULTS_MD, f"{round(tps):,}")
+    check_literal(f"prefill {tokens:,} -> {round(tps):,}", README_MD, f"{round(tps):,}")
 
-check_literal(f"speculative acceptance avg {spec_avg_pct}%", RESULTS_MD, f"avg {spec_avg_pct}%")
-check_literal(f"VRAM {vram_gb}/{vram_total_gb} GB", RESULTS_MD, f"{vram_gb} / {vram_total_gb} GB")
-check_literal(f"baseline decode {dec_avg} tok/s in comparison table", RESULTS_MD, f"{dec_avg} tok/s")
+check_literal(f"speculative acceptance avg {spec_avg_pct}%", README_MD, f"avg {spec_avg_pct}%")
+check_literal(f"VRAM {vram_gb}/{vram_total_gb} GB", README_MD, f"{vram_gb} / {vram_total_gb} GB")
+check_literal(f"baseline decode {dec_avg} tok/s in comparison table", README_MD, f"{dec_avg} tok/s")
 print()
 
 # ------------------------------------------- extra_charts.py constants agree
