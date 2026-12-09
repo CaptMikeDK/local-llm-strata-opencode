@@ -1,0 +1,44 @@
+name: consistency
+
+# Fails when the figures documented in RESULTS.md (or the constants baked into
+# the chart scripts) drift away from results/results.json.
+#
+# This exists because commit f979171 overwrote results.json with a later bench
+# pass while RESULTS.md still documented the December 7 numbers, and nothing
+# caught the divergence.
+#
+# Deliberately does NOT compare rendered PNGs: scripts/chart.py forces
+# font.family "Segoe UI", which is absent from ubuntu runners, so CI would fall
+# back to DejaVu Sans and emit different bytes every run.
+
+on:
+  push:
+    paths:
+      - "results/**"
+      - "RESULTS.md"
+      - "scripts/chart.py"
+      - "scripts/extra_charts.py"
+      - "scripts/check_consistency.py"
+      - ".github/workflows/consistency.yml"
+  pull_request:
+    paths:
+      - "results/**"
+      - "RESULTS.md"
+      - "scripts/chart.py"
+      - "scripts/extra_charts.py"
+      - "scripts/check_consistency.py"
+      - ".github/workflows/consistency.yml"
+  workflow_dispatch:
+
+jobs:
+  consistency:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+
+      - name: Check documented figures against benchmark data
+        run: python scripts/check_consistency.py

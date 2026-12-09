@@ -241,7 +241,7 @@ fig.text(
 fig.text(
     0.60,
     0.022,
-    "Storage: all-NVMe (Kingston) — OS 1 TB, models 2 TB  ·  ~9.9 GB of the model resident in VRAM",
+    "Storage: all-NVMe (Kingston) — OS 1 TB, models 2 TB  ·  ~9.7 GB of the model resident in VRAM",
     fontsize=9,
     color=MUTED,
 )
