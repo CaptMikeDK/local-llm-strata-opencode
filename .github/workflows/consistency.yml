@@ -1,11 +1,11 @@
 name: consistency
 
-# Fails when the figures documented in RESULTS.md (or the constants baked into
+# Fails when the figures documented in README.md (or the constants baked into
 # the chart scripts) drift away from results/results.json.
 #
 # This exists because commit f979171 overwrote results.json with a later bench
-# pass while RESULTS.md still documented the December 7 numbers, and nothing
-# caught the divergence.
+# pass while the docs still recorded the December 7 numbers, and nothing
+# caught the divergence. (RESULTS.md was folded into README.md / OVERVIEW.md.)
 #
 # Deliberately does NOT compare rendered PNGs: scripts/chart.py forces
 # font.family "Segoe UI", which is absent from ubuntu runners, so CI would fall
@@ -15,7 +15,7 @@ on:
   push:
     paths:
       - "results/**"
-      - "RESULTS.md"
+      - "README.md"
       - "scripts/chart.py"
       - "scripts/extra_charts.py"
       - "scripts/check_consistency.py"
@@ -23,7 +23,7 @@ on:
   pull_request:
     paths:
       - "results/**"
-      - "RESULTS.md"
+      - "README.md"
       - "scripts/chart.py"
       - "scripts/extra_charts.py"
       - "scripts/check_consistency.py"
