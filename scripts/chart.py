@@ -13,9 +13,13 @@ import matplotlib.pyplot as plt
 from matplotlib.gridspec import GridSpec
 
 HERE = Path(__file__).parent
-RESULTS = HERE / "results.json"
-if not RESULTS.exists():  # repo layout: results/ sits next to scripts/
-    RESULTS = HERE.parent / "results" / "results.json"
+# Canonical, tracked benchmark data. scripts/results.json is a gitignored
+# scratch file that can shadow this path; preferring it would render whatever
+# the last local run happened to leave behind (e.g. a GSQ pass) under the
+# UD-Q4_K_XL header below. Canonical wins; the scratch file is a fallback only.
+RESULTS = HERE.parent / "results" / "results.json"
+if not RESULTS.exists():
+    RESULTS = HERE / "results.json"
 R = json.loads(RESULTS.read_text())
 OUT = HERE.parent / "assets" / "strata-speed-test.png"
 
