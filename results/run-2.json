@@ -1,0 +1,225 @@
+{
+  "gpu_after_load": {
+    "gpu": "NVIDIA GeForce RTX 3080",
+    "vram_used_mib": 9816,
+    "vram_total_mib": 12288,
+    "util_pct": 14,
+    "driver": "621.47"
+  },
+  "phases": {
+    "warmup": {
+      "label": "warmup",
+      "cache_n": 0,
+      "prompt_tokens": 29,
+      "completion_tokens": 16,
+      "ttft_s": 0.286,
+      "total_s": 0.367,
+      "engine_decode_tps": 181.4,
+      "engine_prefill_tps": 109.4,
+      "client_decode_tps": 198.4,
+      "draft_n": 12,
+      "draft_accepted": 9,
+      "spec_accept_rate": 0.75,
+      "reasoning_tokens": 13
+    },
+    "decode": [
+      {
+        "label": "decode-1",
+        "cache_n": 0,
+        "prompt_tokens": 61,
+        "completion_tokens": 256,
+        "ttft_s": 0.251,
+        "total_s": 1.805,
+        "engine_decode_tps": 163.9,
+        "engine_prefill_tps": 272.3,
+        "client_decode_tps": 164.7,
+        "draft_n": 183,
+        "draft_accepted": 124,
+        "spec_accept_rate": 0.678,
+        "reasoning_tokens": 256
+      },
+      {
+        "label": "decode-2",
+        "cache_n": 0,
+        "prompt_tokens": 58,
+        "completion_tokens": 256,
+        "ttft_s": 0.237,
+        "total_s": 1.707,
+        "engine_decode_tps": 173.3,
+        "engine_prefill_tps": 269.1,
+        "client_decode_tps": 174.2,
+        "draft_n": 198,
+        "draft_accepted": 135,
+        "spec_accept_rate": 0.682,
+        "reasoning_tokens": 256
+      },
+      {
+        "label": "decode-3",
+        "cache_n": 0,
+        "prompt_tokens": 56,
+        "completion_tokens": 256,
+        "ttft_s": 0.225,
+        "total_s": 1.83,
+        "engine_decode_tps": 158.7,
+        "engine_prefill_tps": 273.8,
+        "client_decode_tps": 159.4,
+        "draft_n": 189,
+        "draft_accepted": 117,
+        "spec_accept_rate": 0.619,
+        "reasoning_tokens": 256
+      }
+    ],
+    "prefill": [
+      {
+        "label": "prefill-500",
+        "cache_n": 0,
+        "prompt_tokens": 482,
+        "completion_tokens": 8,
+        "ttft_s": 0.336,
+        "total_s": 0.377,
+        "engine_decode_tps": 163.9,
+        "engine_prefill_tps": 1540.4,
+        "client_decode_tps": 194.8,
+        "draft_n": 6,
+        "draft_accepted": 4,
+        "spec_accept_rate": 0.667,
+        "reasoning_tokens": 8
+      },
+      {
+        "label": "prefill-2000",
+        "cache_n": 0,
+        "prompt_tokens": 1729,
+        "completion_tokens": 8,
+        "ttft_s": 0.628,
+        "total_s": 0.669,
+        "engine_decode_tps": 161.9,
+        "engine_prefill_tps": 2893.2,
+        "client_decode_tps": 193.7,
+        "draft_n": 6,
+        "draft_accepted": 4,
+        "spec_accept_rate": 0.667,
+        "reasoning_tokens": 8
+      },
+      {
+        "label": "prefill-4000",
+        "cache_n": 0,
+        "prompt_tokens": 3445,
+        "completion_tokens": 8,
+        "ttft_s": 0.979,
+        "total_s": 1.029,
+        "engine_decode_tps": 136.3,
+        "engine_prefill_tps": 3605.1,
+        "client_decode_tps": 158.4,
+        "draft_n": 6,
+        "draft_accepted": 3,
+        "spec_accept_rate": 0.5,
+        "reasoning_tokens": 8
+      },
+      {
+        "label": "prefill-8000",
+        "cache_n": 0,
+        "prompt_tokens": 6909,
+        "completion_tokens": 8,
+        "ttft_s": 1.797,
+        "total_s": 1.844,
+        "engine_decode_tps": 147.6,
+        "engine_prefill_tps": 3892.2,
+        "client_decode_tps": 170.8,
+        "draft_n": 6,
+        "draft_accepted": 3,
+        "spec_accept_rate": 0.5,
+        "reasoning_tokens": 8
+      }
+    ],
+    "concurrency": {
+      "requests": [
+        {
+          "label": "conc-1",
+          "cache_n": 0,
+          "prompt_tokens": 66,
+          "completion_tokens": 128,
+          "ttft_s": 1.213,
+          "total_s": 2.047,
+          "engine_decode_tps": 152.1,
+          "engine_prefill_tps": 280.7,
+          "client_decode_tps": 153.5,
+          "draft_n": 101,
+          "draft_accepted": 57,
+          "spec_accept_rate": 0.564,
+          "reasoning_tokens": 128
+        },
+        {
+          "label": "conc-2",
+          "cache_n": 0,
+          "prompt_tokens": 63,
+          "completion_tokens": 128,
+          "ttft_s": 2.291,
+          "total_s": 3.074,
+          "engine_decode_tps": 161.9,
+          "engine_prefill_tps": 268.1,
+          "client_decode_tps": 163.5,
+          "draft_n": 102,
+          "draft_accepted": 62,
+          "spec_accept_rate": 0.608,
+          "reasoning_tokens": 128
+        },
+        {
+          "label": "conc-3",
+          "cache_n": 0,
+          "prompt_tokens": 61,
+          "completion_tokens": 128,
+          "ttft_s": 0.257,
+          "total_s": 0.967,
+          "engine_decode_tps": 178.4,
+          "engine_prefill_tps": 249.6,
+          "client_decode_tps": 180.3,
+          "draft_n": 91,
+          "draft_accepted": 67,
+          "spec_accept_rate": 0.736,
+          "reasoning_tokens": 115
+        },
+        {
+          "label": "conc-4",
+          "cache_n": 0,
+          "prompt_tokens": 66,
+          "completion_tokens": 128,
+          "ttft_s": 3.319,
+          "total_s": 4.153,
+          "engine_decode_tps": 152.1,
+          "engine_prefill_tps": 280.3,
+          "client_decode_tps": 153.4,
+          "draft_n": 92,
+          "draft_accepted": 55,
+          "spec_accept_rate": 0.598,
+          "reasoning_tokens": 128
+        }
+      ],
+      "wall_s": 4.15,
+      "aggregate_tps": 123.3,
+      "per_request_tps": [
+        152.1,
+        161.9,
+        178.4,
+        152.1
+      ]
+    }
+  },
+  "health": {
+    "status": "ok",
+    "max_context": 131072,
+    "model": "qwen4-35b-a3b-gsq-rco-iq3_xxs",
+    "family": "qwen4",
+    "images": true,
+    "api_key": true,
+    "image_generation": false,
+    "loaded": true,
+    "service": "strata"
+  },
+  "gpu_after_bench": {
+    "gpu": "NVIDIA GeForce RTX 3080",
+    "vram_used_mib": 9782,
+    "vram_total_mib": 12288,
+    "util_pct": 99,
+    "driver": "621.47"
+  }
+}

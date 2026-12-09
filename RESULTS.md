@@ -84,6 +84,100 @@ your main conversation to a crawl.
 
 ![VRAM budget](assets/vram-budget.png)
 
+## Repeat benchmark pass — December 8–9, 2026
+
+Seven runs of `scripts/strata_bench.py` on the same engine across two days, to
+measure run-to-run variance rather than chase a single best number. Runs 1–5 were
+executed on December 8; runs 6–7 on December 9.
+
+> **Model caveat:** the engine served `qwen4-35b-a3b-gsq-rco-iq3_xxs` for all seven
+> runs — it ignores the model name in the request payload and uses whatever is
+> loaded. These figures are therefore for the GSQ-RCO-IQ3_XXS build, **not** the
+> `ud-q4_k_xl` pack documented above, so they are not directly comparable to the
+> December 7 numbers.
+
+### Generation (decode) — 7 runs × 3 samples of 256 tokens
+
+| Run | Date | Samples (tok/s) | Run avg | Spec accept |
+|---|---|---|---|---|
+| 1 | Dec 8 | 180.7 / 169.1 / 164.7 | 171.5 | 64.4% |
+| 2 | Dec 8 | 163.9 / 173.3 / 158.7 | 165.3 | 66.0% |
+| 3 | Dec 8 | 184.1 / 172.6 / 164.3 | 173.7 | 69.2% |
+| 4 | Dec 8 | 164.2 / 162.8 / 179.4 | 168.8 | 68.8% |
+| 5 | Dec 8 | 178.7 / 169.4 / 171.4 | 173.2 | 67.1% |
+| 6 | Dec 9 | 165.6 / 177.0 / 171.9 | 171.5 | 66.8% |
+| 7 | Dec 9 | 183.9 / 166.1 / 176.9 | 175.6 | 72.6% |
+| **Mean** | — | 21 samples | **171.4** | **67.8%** |
+
+Spread across the seven run-means: **±3.2 tok/s (1.8%)** — normal thermal and
+scheduler noise, not a regression. Run 7 posted the highest decode average and the
+highest spec acceptance of the set; run 2 the lowest. There is no drift across the
+December 8 → 9 boundary: runs 6 and 7 (171.5 / 175.6) sit inside the band set by
+the first five.
+
+### Prompt processing (prefill)
+
+| Prompt tokens | Run 1 | Run 2 | Run 3 | Run 4 | Run 5 | Run 6 | Run 7 | Mean |
+|---|---|---|---|---|---|---|---|---|
+| ~470 | 1,636 | 1,540 | 1,521 | 1,762 | 1,760 | 1,583 | 1,269 | 1,582 |
+| ~1,700 | 3,122 | 2,893 | 2,983 | 2,989 | 2,931 | 2,939 | 2,739 | 2,942 |
+| ~3,350 | 3,693 | 3,605 | 3,662 | 3,604 | 3,761 | 3,712 | 3,726 | 3,680 |
+| ~6,750 | 3,922 | 3,892 | 3,912 | 3,892 | 3,894 | 3,911 | 3,897 | **3,903** |
+
+TTFT at ~6.7K tokens ranged 1.73–1.80 s → **1.77 s** mean. Prefill at the top end
+is the most repeatable metric measured here — **0.8% spread** (3,892–3,922 tok/s)
+across all seven runs.
+
+The small-prompt tiers are the noisiest part of the benchmark. Run 7 is a clear
+outlier at both ends of the low tier (1,269 and 2,739 tok/s, well below the
+1,521–1,762 and 2,893–3,122 bands set by the other six) — and it is the same run
+that posted the best decode numbers. Decode and small-prompt prefill moved in
+opposite directions there, so treat single-run low-tier figures as unreliable and
+read the mean instead.
+
+### Concurrency — 4 parallel requests × 128 tokens
+
+| Run | Aggregate tok/s | Wall | Per-request tok/s |
+|---|---|---|---|
+| 1 | 136.9 | 3.74 s | 181.6 / 175.6 / 170.1 / 171.6 |
+| 2 | 123.3 | 4.15 s | 152.1 / 161.9 / 178.4 / 152.1 |
+| 3 | 129.2 | 3.96 s | 164.9 / 168.0 / 174.4 / 163.3 |
+| 4 | 138.7 | 3.69 s | 163.3 / 180.3 / 192.5 / 190.2 |
+| 5 | 135.0 | 3.79 s | 161.4 / 169.4 / 182.1 / 184.1 |
+| 6 | 137.5 | 3.72 s | 179.4 / 190.3 / 169.2 / 168.5 |
+| 7 | 128.5 | 3.98 s | 158.9 / 173.4 / 168.5 / 173.7 |
+| **Mean** | **132.7** | **3.86 s** | — |
+
+Per-stream TTFT under contention ranged 0.24–3.32 s across all 28 requests: the
+queueing delay lands in time-to-first-token, while steady-state decode per stream
+stays near 152–193 tok/s.
+
+### Resource usage
+
+| | Run 1 | Run 2 | Run 3 | Run 4 | Run 5 | Run 6 | Run 7 |
+|---|---|---|---|---|---|---|---|
+| VRAM before | 11,373 | 9,816 | 9,828 | 11,558 | 11,584 | 11,701 | 9,797 |
+| VRAM after | 11,292 | 9,782 | 9,721 | 11,574 | 11,541 | 11,552 | 9,738 |
+| GPU util under load | 98% | 99% | 99% | 99% | 99% | 99% | 99% |
+
+(MiB.) VRAM is **bimodal**, and it splits the same way on both days: runs 1, 4, 5
+and 6 sit at ~11.4–11.7 GB, runs 2, 3 and 7 at ~9.8 GB. The difference is cache
+state, not the model — the high runs executed while this OpenCode session held a
+long resident context, the low runs started colder. **If you are chasing
+reproducibility, pin the cache state first**: it moved 1.9 GB between runs while
+decode moved under 2%. Note that the ~9.8 GB state is the minority case here (3 of
+7 runs), so the ~11.5 GB figure is the more representative resident footprint.
+
+### Raw data
+
+[`results/run-2.json`](results/run-2.json) · [`results/run-3.json`](results/run-3.json) ·
+[`results/run-4.json`](results/run-4.json) · [`results/run-5.json`](results/run-5.json) ·
+[`results/run-6.json`](results/run-6.json) · [`results/run-7.json`](results/run-7.json)
+
+Run 1's JSON was overwritten by the second run before archiving — its figures above
+come from the captured console output. Every other table cell in this section was
+verified programmatically against the archived JSON files.
+
 ## Live monitoring (Strata dashboard)
 
 The Strata monitor during a real work session — idle between requests, after
