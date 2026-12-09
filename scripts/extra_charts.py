@@ -25,6 +25,7 @@ MUTED = "#8b949e"
 GREEN = "#76b900"
 ORANGE = "#f78166"
 BLUE = "#58a6ff"
+PURPLE = "#bc8cff"
 
 plt.rcParams.update(
     {
@@ -432,9 +433,307 @@ def usuk_subscriptions():
     print("saved:", out)
 
 
+# ============================================================================
+# Charts rebuilt from the repo's canonical figures (dark theme, matplotlib).
+# These replace the five ad-hoc antv renders whose parameters were never
+# persisted, so every chart in assets/ is now reproducible from this file.
+# ============================================================================
+
+WALL_W = 450  # authoritative wall draw under load (COST-COMPARE.md:21)
+KW = 0.45  # kW under load
+DECODE_Q4 = 121.8  # UD-Q4_K_XL, Dec 7 pass (results/results.json)
+DECODE_GSQ = 171.4  # GSQ-RCO-IQ3_XXS, Dec 8-9 7-run mean
+PREFILL_Q4 = 3606
+PREFILL_GSQ = 3903
+
+
+# ---------------------------------------------------------------- power breakdown
+def power_breakdown():
+    """Donut: where the 450 W wall draw goes."""
+    labels = [
+        "GPU (RTX 3080 TGP)",
+        "CPU (Ryzen 7 9700X PPT)",
+        "Board + RAM + SSD + fans",
+        "Residual (rated DC vs wall)",
+    ]
+    watts = [320, 88, 40, 2]
+    colors = [GREEN, BLUE, ORANGE, PURPLE]
+
+    fig, ax = plt.subplots(figsize=(7.2, 5.4))
+    wedges, _ = ax.pie(
+        watts,
+        colors=colors,
+        startangle=90,
+        counterclock=False,
+        wedgeprops={"width": 0.42, "edgecolor": BG, "linewidth": 2},
+    )
+    for w, lbl, wt in zip(wedges, labels, watts):
+        ang = (w.theta2 + w.theta1) / 2
+        x, y = np.cos(np.deg2rad(ang)), np.sin(np.deg2rad(ang))
+        ax.text(
+            1.28 * x,
+            1.28 * y,
+            f"{lbl}\n{wt} W ({wt / WALL_W:.1%})",
+            ha="center",
+            va="center",
+            color=TEXT,
+            fontsize=9.5,
+            fontweight="bold",
+        )
+    ax.text(0, 0.06, f"{WALL_W} W", ha="center", va="center", color=TEXT, fontsize=19, fontweight="bold")
+    ax.text(0, -0.16, "wall draw under load", ha="center", va="center", color=MUTED, fontsize=9.5)
+    ax.set_title("Where the 450 W wall draw goes", color=TEXT, fontsize=13.5, fontweight="bold", pad=14)
+    fig.text(
+        0.5,
+        0.02,
+        "Component wattages are rated values (TGP/PPT); 450 W is the authoritative wall figure carried by COST-COMPARE.md and RESULTS.md.",
+        ha="center",
+        fontsize=8.3,
+        color=MUTED,
+    )
+    fig.tight_layout(rect=[0, 0.06, 1, 1])
+    out = ASSETS / "power-breakdown.png"
+    fig.savefig(out, dpi=130, facecolor=BG)
+    plt.close(fig)
+    print("saved:", out)
+
+
+# ---------------------------------------------------------------- decode compare
+def decode_compare():
+    """UD-Q4_K_XL vs GSQ-RCO-IQ3_XXS: decode and prefill."""
+    models = ["UD-Q4_K_XL\n(Dec 7)", "GSQ-RCO-IQ3_XXS\n(Dec 8-9)"]
+    x = np.arange(2)
+    w = 0.5
+
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(11.5, 5.0))
+    fig.suptitle(
+        "Build comparison — UD-Q4_K_XL vs GSQ-RCO-IQ3_XXS", color=TEXT, fontsize=14.5, fontweight="bold", y=0.97
+    )
+
+    dec = [DECODE_Q4, DECODE_GSQ]
+    b1 = ax1.bar(x, dec, w, color=[MUTED, GREEN], edgecolor="none")
+    for b, v in zip(b1, dec):
+        ax1.text(
+            b.get_x() + b.get_width() / 2, v + 4, f"{v:.1f}", ha="center", color=TEXT, fontsize=11, fontweight="bold"
+        )
+    ax1.set_xticks(x)
+    ax1.set_xticklabels(models, fontsize=9.5)
+    ax1.set_ylabel("decode tok/s")
+    ax1.set_ylim(0, 205)
+    ax1.set_title(f"Generation — +{(DECODE_GSQ / DECODE_Q4 - 1):.1%}", color=TEXT, fontsize=11.5, pad=8)
+    style(ax1)
+
+    pre = [PREFILL_Q4, PREFILL_GSQ]
+    b2 = ax2.bar(x, pre, w, color=[MUTED, BLUE], edgecolor="none")
+    for b, v in zip(b2, pre):
+        ax2.text(
+            b.get_x() + b.get_width() / 2, v + 70, f"{v:,}", ha="center", color=TEXT, fontsize=11, fontweight="bold"
+        )
+    ax2.set_xticks(x)
+    ax2.set_xticklabels(models, fontsize=9.5)
+    ax2.set_ylabel("prefill tok/s")
+    ax2.set_ylim(0, 4500)
+    ax2.set_title(f"Prompt processing — +{(PREFILL_GSQ / PREFILL_Q4 - 1):.1%}", color=TEXT, fontsize=11.5, pad=8)
+    style(ax2)
+
+    fig.text(
+        0.5,
+        0.02,
+        "Build comparison, not a repeat measurement: the baseline is one pass (3 samples x 512 tokens), the comparison is 7 runs (21 samples x 256 tokens).\n"
+        "Shorter generations carry more ramp-up, which biases the newer figure down — so +40.7% is conservative on that axis.",
+        ha="center",
+        fontsize=8.3,
+        color=MUTED,
+        linespacing=1.6,
+    )
+    fig.tight_layout(rect=[0, 0.10, 1, 0.92])
+    out = ASSETS / "decode-compare.png"
+    fig.savefig(out, dpi=130, facecolor=BG)
+    plt.close(fig)
+    print("saved:", out)
+
+
+# ---------------------------------------------------------------- cost per MTok
+def cost_per_mtok():
+    """Local electricity cost per 1M output tokens vs Claude API, by region."""
+    regions = ["US national avg", "UK (Ofgem cap)", "Norway Dec (Oslo)"]
+    q4 = [0.19, 0.35, 0.36]  # 1.03 kWh/MTok at each all-in rate
+    gsq = [0.13, 0.25, 0.26]  # 0.73 kWh/MTok
+    x = np.arange(len(regions))
+    w = 0.36
+
+    fig, ax = plt.subplots(figsize=(9.0, 5.2))
+    b1 = ax.bar(x - w / 2, q4, w, color=MUTED, label="UD-Q4_K_XL (1.03 kWh/MTok)")
+    b2 = ax.bar(x + w / 2, gsq, w, color=GREEN, label="GSQ-RCO-IQ3_XXS (0.73 kWh/MTok)")
+    for bars in (b1, b2):
+        for b in bars:
+            ax.text(
+                b.get_x() + b.get_width() / 2,
+                b.get_height() + 0.012,
+                f"${b.get_height():.2f}",
+                ha="center",
+                color=TEXT,
+                fontsize=10,
+                fontweight="bold",
+            )
+
+    ax.axhline(10.0, color=ORANGE, linestyle="--", linewidth=1.4)
+    ax.text(
+        len(regions) - 0.42,
+        10.0,
+        "Claude Sonnet 5.5 API — $10/MTok",
+        color=ORANGE,
+        fontsize=9.5,
+        fontweight="bold",
+        va="bottom",
+        ha="right",
+    )
+    ax.set_xticks(x)
+    ax.set_xticklabels(regions, fontsize=10)
+    ax.set_ylabel("$ per 1M output tokens")
+    ax.set_ylim(0, 12.5)
+    ax.set_title(
+        "Electricity cost per 1M output tokens — local rig vs Claude API",
+        color=TEXT,
+        fontsize=13.5,
+        fontweight="bold",
+        pad=12,
+    )
+    ax.legend(fontsize=9.5, facecolor=PANEL, edgecolor="#30363d", labelcolor=TEXT, loc="upper left")
+    style(ax)
+
+    fig.text(
+        0.5,
+        0.02,
+        "Measured 0.45 kW under load. Rates: US EIA Nov 2026 avg $0.18/kWh · UK Ofgem cap ~$0.34/kWh (FX 1.295) · Norway Dec NO1 ~3.50 NOK/kWh (FX 9.95).\n"
+        "Marginal energy cost only — excludes hardware amortization. Local is 28-76x cheaper than Sonnet 5.5 on these rates.",
+        ha="center",
+        fontsize=8.3,
+        color=MUTED,
+        linespacing=1.6,
+    )
+    fig.tight_layout(rect=[0, 0.10, 1, 1])
+    out = ASSETS / "cost-per-mtok.png"
+    fig.savefig(out, dpi=130, facecolor=BG)
+    plt.close(fig)
+    print("saved:", out)
+
+
+# ---------------------------------------------------------------- monthly vs Claude
+def monthly_vs_claude():
+    """Norway monthly electricity by GPU load hours vs Claude Pro / Max."""
+    rates = [("Dec 2026, NO1 Oslo", 3.50, ORANGE), ("2026 avg, NO1", 2.11, BLUE), ("Dec 2026, NO4 Tromsø", 0.71, GREEN)]
+    hours = np.linspace(0, 24, 241)
+
+    fig, ax = plt.subplots(figsize=(9.5, 5.4))
+    for lbl, rate, c in rates:
+        ax.plot(hours, hours * KW * 30 * rate, color=c, linewidth=2.2, label=lbl)
+
+    for y, lbl in [(199, "Claude Pro 199 NOK/mo"), (995, "Claude Max 995 NOK/mo")]:
+        ax.axhline(y, color=MUTED, linestyle="--", linewidth=1.3)
+        ax.text(0.4, y + 18, lbl, color=MUTED, fontsize=9, fontweight="bold")
+
+    # break-even vs Pro for the December Oslo rate
+    be_x = 199 / (KW * 30 * 3.50)
+    ax.plot([be_x], [199], "o", color=ORANGE, markersize=7, zorder=5)
+    ax.annotate(
+        f"Dec NO1 breaks Pro\nat {be_x:.1f} h/day",
+        (be_x, 199),
+        xytext=(be_x + 2.2, 330),
+        color=ORANGE,
+        fontsize=9,
+        fontweight="bold",
+        linespacing=1.3,
+        arrowprops={"arrowstyle": "-", "color": ORANGE, "linewidth": 1.0, "alpha": 0.7},
+    )
+
+    ax.set_xlim(0, 24)
+    ax.set_ylim(0, 1150)
+    ax.set_xlabel("GPU load hours per day")
+    ax.set_ylabel("NOK per month")
+    ax.set_title(
+        "Norway electricity bill vs Claude subscriptions", color=TEXT, fontsize=13.5, fontweight="bold", pad=12
+    )
+    ax.legend(fontsize=9.5, facecolor=PANEL, edgecolor="#30363d", labelcolor=TEXT, loc="upper left")
+    style(ax)
+
+    fig.text(
+        0.5,
+        0.02,
+        "0.45 kW under load x 30 days x all-in rate. All-in = spot x 1.25 (VAT) + ~40 ore grid fee/consumption tax (elspot.nu, FX 9.95 NOK/USD).\n"
+        "Even December Oslo at 8 h/day (378 NOK) is under half of Claude Pro; NO4 or the 2026 average costs pocket change at any usage.",
+        ha="center",
+        fontsize=8.3,
+        color=MUTED,
+        linespacing=1.6,
+    )
+    fig.tight_layout(rect=[0, 0.10, 1, 1])
+    out = ASSETS / "monthly-vs-claude.png"
+    fig.savefig(out, dpi=130, facecolor=BG)
+    plt.close(fig)
+    print("saved:", out)
+
+
+# ---------------------------------------------------------------- GPU tiers decode
+def gpu_tiers_decode():
+    """Decode throughput across GPU tiers, measured vs estimated."""
+    labels = ["RTX 3080\n12 GB", "RTX 3060\n12 GB", "RTX 3060 Ti\n8 GB", "RTX 3060\n8 GB", "RTX 3050\n8 GB"]
+    mid = [121.8, 55, 35, 30, 25]
+    err = [0, 5, 10, 10, 10]
+    measured = [True, False, False, False, False]
+    colors = [GREEN, ORANGE, ORANGE, ORANGE, ORANGE]
+    x = np.arange(len(labels))
+
+    fig, ax = plt.subplots(figsize=(10.0, 5.2))
+    bars = ax.bar(x, mid, 0.55, color=colors, edgecolor=BG, hatch=["" if m else "///" for m in measured])
+    ax.errorbar(x, mid, yerr=err, color=TEXT, capsize=4, linewidth=1.2)
+    for b, v, m in zip(bars, mid, measured):
+        tag = "measured" if m else "estimated"
+        ax.text(
+            b.get_x() + b.get_width() / 2,
+            v + err[list(mid).index(v)] + 9,
+            f"{v:g}\n{tag}",
+            ha="center",
+            color=TEXT,
+            fontsize=9,
+            fontweight="bold",
+            linespacing=1.4,
+        )
+
+    ax.set_xticks(x)
+    ax.set_xticklabels(labels, fontsize=9.5)
+    ax.set_ylabel("decode tok/s")
+    ax.set_ylim(0, 165)
+    ax.set_title(
+        "Decode throughput across GPU tiers — Qwen4-35B-A3B Q4", color=TEXT, fontsize=13.5, fontweight="bold", pad=12
+    )
+    style(ax)
+
+    fig.text(
+        0.5,
+        0.02,
+        "RTX 3080 measured on this rig; the rest are extrapolations from COST-COMPARE.md (hatched). Ranges: 3060 12 GB ~50-60, 3060 Ti ~25-45, 3060 8 GB ~20-40, 3050 ~15-35 tok/s.\n"
+        "8 GB cards spill experts to RAM over PCIe, so decode can land anywhere in the range.",
+        ha="center",
+        fontsize=8.3,
+        color=MUTED,
+        linespacing=1.6,
+    )
+    fig.tight_layout(rect=[0, 0.10, 1, 1])
+    out = ASSETS / "gpu-tiers-decode.png"
+    fig.savefig(out, dpi=130, facecolor=BG)
+    plt.close(fig)
+    print("saved:", out)
+
+
 if __name__ == "__main__":
     latency_anatomy()
     vram_budget()
     disk_bench()
     gpu_tiers()
     usuk_subscriptions()
+    power_breakdown()
+    decode_compare()
+    cost_per_mtok()
+    monthly_vs_claude()
+    gpu_tiers_decode()
