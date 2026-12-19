@@ -21,6 +21,11 @@ loopback only.
 
 ## ⚡ Easy install — any NVIDIA GPU, three commands
 
+**Free in the literal sense:** no subscription, no cloud API, no account, no
+API keys — the model runs on your own hardware and the only ongoing cost is
+electricity (single-digit dollars a month at typical use; see
+[COST-COMPARE.md](COST-COMPARE.md)).
+
 Works on **any NVIDIA GPU** — `setup_gpu.py` reads your card with `nvidia-smi`
 and hands you the exact model pack + engine flags for it:
 

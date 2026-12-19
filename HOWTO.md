@@ -5,6 +5,10 @@ Everything runs on your machine — the inference server binds to `127.0.0.1` on
 
 ## ⚡ Easy mode — three commands
 
+**Free, literally:** no subscription, no cloud API, no account — everything
+runs on your own hardware; the only ongoing cost is electricity (see
+[COST-COMPARE.md](COST-COMPARE.md)).
+
 If Strata is installed and you have **any NVIDIA GPU** (8 GB+ VRAM):
 
 ```powershell
