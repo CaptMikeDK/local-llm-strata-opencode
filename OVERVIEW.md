@@ -78,6 +78,13 @@ The long way round, with manual configuration and troubleshooting:
 
 ## Stack
 
+> **Current as of December 19, 2026:** Strata 0.2.34 / engine 0.1.84 (native
+> `strata` engine), Qwen4-35B-A3B **Balanced .strata tier**, MTP drafter —
+> decode 117–136 tok/s depending on context. DFlash2 was tested and rejected
+> on this 12 GB card (15–25% slower). Full details: README.md, section
+> "Stack update — December 16–19, 2026". The table below documents the
+> original December 7 setup.
+
 | Layer | What |
 |---|---|
 | Engine | Strata 0.1.75.1 (`strata-q4-lite`), CUDA 13.0 |

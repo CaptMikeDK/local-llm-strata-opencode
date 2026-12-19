@@ -1,0 +1,60 @@
+{
+  "description": "MTP vs DFlash2 drafter A/B on RTX 3080 12 GB, Qwen4-35B-A3B Balanced .strata tier. Method: fixed ~440-token filler prompt, engine-reported decode tok/s from 'strata serve' log lines (generated tokens / ms). Two runs per configuration. Context ~33-75K tokens depending on day.",
+  "date": "2026-12-16 to 2026-12-18",
+  "gpu": "NVIDIA GeForce RTX 3080 12 GB",
+  "stack": {
+    "engine_0181": "Strata 0.2.32 / engine 0.1.81",
+    "engine_0183": "Strata 0.2.33 / engine 0.1.83",
+    "engine_0184": "Strata 0.2.34 / engine 0.1.84"
+  },
+  "mtp": {
+    "engine_0181": {
+      "run1_tok_s": 130.8,
+      "run2_tok_s": 135.6,
+      "run1_generated": 141,
+      "run2_generated": 162,
+      "context_tokens": "~33K"
+    },
+    "engine_0181_large_context": {
+      "tok_s": 125.2,
+      "generated": 174,
+      "context_tokens": "~75K"
+    },
+    "engine_0184": {
+      "run1_tok_s": 117.2,
+      "run2_tok_s": 123.5,
+      "run1_generated": 165,
+      "run2_generated": 153,
+      "context_tokens": "~62K"
+    }
+  },
+  "dflash2": {
+    "engine_0183": {
+      "run1_tok_s": 117.3,
+      "run2_tok_s": 99.3,
+      "note": "first request after restart was slower (117.3), second 99.3"
+    },
+    "engine_0184": {
+      "run1_tok_s": 105.9,
+      "run2_tok_s": 99.3,
+      "note": "run 1 was first request after restart (warming)"
+    },
+    "engine_warning": "strata generate: --draft dflash2: on a 12 GB NVIDIA card the MTP drafter was faster in most measurements",
+    "drafter_vram_mib": 356,
+    "pack_size_mb": 213,
+    "verdict": "rejected - 15-25% slower than MTP on this card; pack deleted"
+  },
+  "cold_start_seconds": {
+    "total": "45-60",
+    "embeddings_native_head": 4,
+    "profile_prefill": 7.9,
+    "page_locked_expert_tier": 27.9,
+    "note": "disk not the bottleneck; files map from OS page cache at 2.4 GB/s"
+  },
+  "ram_bandwidth_gbs": {
+    "single_thread_copy": 23.2,
+    "16_thread_copy_aggregate": 29.9,
+    "read_aggregate": 61.6,
+    "theoretical_dual_channel": 96
+  }
+}

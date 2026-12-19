@@ -34,6 +34,11 @@ Engine flags:
 --vram-reserve-mib 2048           --conversation-cache-mib 11008
 ```
 
+> **Updated December 19, 2026:** the machine now runs Strata 0.2.34 / engine
+> 0.1.84 with the Qwen4-35B-A3B **Balanced .strata tier** and the MTP drafter —
+> see [Stack update — December 16–19, 2026](#stack-update--december-16-19-2026)
+> below. The tables above document the December 7–9 stack and are kept as history.
+
 ## LLM benchmark
 
 Method: streaming requests against the live engine's OpenAI-compatible API.
@@ -210,6 +215,67 @@ decode moved under 2%. Note that the ~9.8 GB state is the minority case here (3 
 Run 1's JSON was overwritten by the second run before archiving — its figures above
 come from the captured console output. Every other table cell in this section was
 verified programmatically against the archived JSON files.
+
+## Stack update — December 16–19, 2026
+
+The stack moved to the current Strata release line: **app 0.2.34, Control
+0.1.84, engine 0.1.84** (native `strata` engine), serving the **Qwen4-35B-A3B
+Balanced .strata tier** — not the q4-lite / UD-Q4_K_XL path documented above.
+MTP drafter, int8 KV, vision enabled, max-context 131,072.
+
+### Decode (MTP, engine-reported)
+
+| Context | Engine | tok/s |
+|---|---|---|
+| ~33K | 0.1.81 | 130.8 / 135.6 |
+| ~62K | 0.1.84 | 117.2 / 123.5 |
+| ~75K | 0.1.81 | 125.2 |
+
+Decode slows gently as context grows, as expected. Prefill on a cached long
+context runs at 424–475 tok/s because the conversation cache reuses >99.9% of
+the prompt (24–122 tokens read fresh per turn).
+
+### DFlash2 drafter — tested twice, rejected
+
+Strata 0.2.34 claims DFlash2 is 6–17% faster than MTP on Ampere (their
+measurements: RTX 3090 / 3090 Ti, RTX 4060 Ti, RTX 4070). On this **RTX 3080
+12 GB** it measured **15–25% slower** on both engine generations tested:
+
+| Engine | MTP | DFlash2 |
+|---|---|---|
+| 0.1.83 | 130.8 / 135.6 tok/s | 99–123 tok/s |
+| 0.1.84 | 117.2 / 123.5 tok/s | 99–117 tok/s |
+
+The engine logs its own warning at startup: *"on a 12 GB NVIDIA card the MTP
+drafter was faster in most measurements."* Likely cause: the DFlash2 drafter
+takes 356 MiB of VRAM that comes straight out of the expert cache, and on a
+12 GB card expert misses stream over PCIe anyway, so the trade goes negative.
+The release's Ampere gains were measured on 24 GB cards, where the drafter
+does not squeeze the cache. The DFlash2 pack (213 MB) was deleted after
+testing. **MTP remains the drafter of record for this machine.**
+
+### Cold-start anatomy (engine log, 0.1.81)
+
+Time from engine start to "session is up" ≈ **45–60 s**: embeddings + native
+matrices + head ~4 s, profile pre-fill 7.9 s, **page-locked expert tier
+(17.96 GiB pinned to RAM) 27.9 s**. Disk is not the bottleneck — model files
+map from the OS page cache and read at 2.4 GB/s, so a "cached" reload costs
+the same ~1 minute as a cold one. `STRATA_Q4S_PCIE_TIER=0` skips the 28 s
+pinning at the cost of slower expert misses during generation (untested here).
+
+### RAM bandwidth (DDR5-6000, 2 × 32 GB, tuned timings)
+
+Single-thread copy 23.2 GB/s · 16-thread copy aggregate 29.9 GB/s · read
+aggregate 61.6 GB/s (theoretical dual-channel 96 GB/s).
+
+### Not applicable to this card
+
+- `STRATA_RTX30_Q4_EXACT` (bit-exact RTX 30 kernels, 0.2.33+) is only enabled
+  by Control on 20 GB+ cards (3090 / 3090 Ti / A5000 / A6000). The 3080 12 GB
+  is in the "no change" group — verified: the flag is absent from the run
+  config's env.
+
+Raw A/B data: [`results/dec16-19-drafter-ab.json`](results/dec16-19-drafter-ab.json)
 
 ## Electricity cost per million tokens
 
